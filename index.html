@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Navigation</title>
+
+    <link rel="stylesheet" href="navigation.css">
+    <link rel="stylesheet" href="productDetails.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="main-header">
+
+        <!-- Main navigation -->
+        <nav class="navbar" aria-label="Main navigation">
+
+            <section class="nav-left">
+
+                <a class="logo" aria-label="Amazon home">
+                    <span class="logo-text">amazon</span>
+                    <svg class="logo-arrow" viewBox="0 0 100 24" aria-hidden="true">
+                        <path d="M8 6 C 32 22, 68 22, 90 8" />
+                        <path d="M81 6 L 91 7.5 L 87 16" />
+                    </svg>
+                </a>
+
+                <a class="location">
+                    <span class="location-label">Deliver to</span>
+                    <span class="location-value">
+                        <svg class="location-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 22s8-7.6 8-13a8 8 0 1 0-16 0c0 5.4 8 13 8 13Z" />
+                            <circle cx="12" cy="9" r="3" />
+                        </svg>
+                        Canada</span>
+                </a>
+
+            </section>
+
+            <!-- Search -->
+            <form class="search-form" role="search">
+
+                <label for="category">Search category</label>
+
+                <select id="category" name="category">
+                    <option>All</option>
+                    <option>Arts & Crafts</option>
+                    <option>Automotive</option>
+                    <option>Beauty & Personal Care</option>
+                    <option>Books</option>
+                    <option>Computers</option>
+                </select>
+
+                <input type="search" name="search" placeholder="Search Amazon" aria-label="Search Amazon">
+
+                <button type="submit" aria-label="Search">
+                    <i class="material-icons">search</i>
+                </button>
+
+            </form>
+
+            <!-- Right navigation -->
+            <section class="nav-actions" aria-label="Account and shopping">
+
+                <a class="nav-link language-link" aria-label="Language: English">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg"
+                        alt="United States flag" class="en_flag">
+                    <strong>EN</strong>
+                </a>
+
+                <a class="nav-link">
+                    <span>Hello, sign in</span>
+                    <strong>Account & Lists</strong>
+                </a>
+
+                <a class="nav-link">
+                    <span>Returns</span>
+                    <strong>& Orders</strong>
+                </a>
+
+                <a class="cart-link" aria-label="Shopping cart, 0 items">
+                    <span class="cart-icon-box">
+                        <span class="cart-count">0</span>
+                        <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2 5h3.2l2.6 10h9.4l2.3-7" />
+                            <circle cx="9.5" cy="19" r="1.5" />
+                            <circle cx="16.5" cy="19" r="1.5" />
+                        </svg>
+                    </span>
+                </a>
+
+
+            </section>
+
+        </nav>
+
+        <!-- Secondary navigation -->
+        <nav class="category-nav" aria-label="Shopping categories">
+
+            <button type="button" class="menu-button">
+                ☰ All
+            </button>
+
+            <ul>
+                <li><a>Prime Video</a></li>
+                <li><a>Customer Service</a></li>
+                <li><a>Today's Deals</a></li>
+                <li><a>Registry</a></li>
+                <li><a>Gift Cards</a></li>
+                <li><a>Sell</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+    <main>
+
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+
+            <ul>
+                <li><a href="#">Home & Kitchen</a></li>
+
+                <li aria-hidden="true">›</li>
+
+                <li><a href="#">Home Décor Products</a></li>
+
+                <li aria-hidden="true">›</li>
+
+                <li><a href="#">Home Décor Accents</a></li>
+
+                <li aria-hidden="true">›</li>
+
+                <li>
+                    <a href="#" aria-current="page">Snow Globes</a>
+                </li>
+            </ul>
+
+        </nav>
+
+        <section class="product-wrapper">
+            <!-- COLUMN 1: sticky gallery (spans all 3 rows) -->
+            <section class="product-gallery">
+
+                <button class="share-button" aria-label="Share product">
+                    <span class="material-icons">share</span>
+                </button>
+                <section class="main-product-image">
+                    <img src="https://m.media-amazon.com/images/I/81fBlpNpeeL._AC_SL1500_.jpg"
+                        alt="DenicMic Polar Bear Snow Globe">
+                </section>
+                <section class="thumbnail-list" aria-label="Product images">
+                    <button class="thumbnail active" aria-label="View image 1">
+                        <img src="https://m.media-amazon.com/images/I/41+LxDLcDkL._AC_US100_.jpg" alt="">
+                    </button>
+                    <button class="thumbnail" aria-label="View image 2">
+                        <img src="https://m.media-amazon.com/images/I/51sJ-KBXQdL._AC_US100_.jpg" alt="">
+                    </button>
+                    <button class="thumbnail" aria-label="View image 3">
+                        <img src="https://m.media-amazon.com/images/I/51H71kXnLCL._AC_US100_.jpg" alt="">
+                    </button>
+                    <button class="thumbnail" aria-label="View image 4">
+                        <img src="https://m.media-amazon.com/images/I/31n6WE+lB+L._AC_US100_.jpg" alt="">
+                    </button>
+                    <button class="thumbnail" aria-label="View image 5">
+                        <img src="https://m.media-amazon.com/images/I/51ltmsUWMUL._AC_US100_.jpg" alt="">
+                    </button>
+                    <button class="thumbnail more-images" aria-label="View more images">
+                        <img src="https://m.media-amazon.com/images/I/41EcUJakcHL._AC_US100_.jpg" alt="">
+                        <span>3+</span>
+                    </button>
+                    <button class="thumbnail video-thumbnail" aria-label="View product video">
+                        <img src="https://m.media-amazon.com/images/I/81RkVWIzr7L.SS125_PKplay-button-mb-image-grid-small_.png"
+                            alt="">
+                    </button>
+                </section>
+            </section>
+            <section class="product-details">
+                <!-- COLUMN 2, ROW 1: title / rating -->
+                <section>
+
+                    <h1 class="product-title">
+                        DenicMic Polar Bear Snow Globe Christmas Decorations Indoor 110mm Globe
+                    </h1>
+
+                    <p class="product-subtitle">
+                        Automatic Swirling Glitter Musical Snow Globe with 6H Timer,
+                        USB/Battery-Powered Polar Bear Snowy Care Scene 6.7 Inch
+                    </p>
+
+                    <a href="#" class="store-link">Visit the DenicMic Store</a>
+
+                    <section class="product-rating">
+                        <span class="rating-number">4.6</span>
+                        <span class="rating-stars">★★★★☆</span>
+                        <a href="#reviews" class="review-count">(211)</a>
+                    </section>
+
+                    <section class="sustainability">
+                        <span class="sustainability-icon">♻</span>
+                        <span>1 sustainability feature</span>
+                    </section>
+
+                    <p class="recent-purchases">
+                        <strong>200+ bought</strong> in past month
+                    </p>
+
+                    <hr>
+
+                </section>
+
+                <!-- COLUMN 2, ROW 2: price + colour options -->
+                <section>
+
+                    <p class="price">
+                        <span class="price-symbol">ILS</span><span class="price-whole">99</span><span
+                            class="price-fraction">60</span>
+                    </p>
+                    <p class="free-returns">
+                        <a href="#">FREE International Returns</a>
+                    </p>
+
+                    <p class="price-shipping">
+                        ILS 32.28 Shipping &amp; Import Charges to Canada
+                        <a href="#">Details</a>
+                    </p>
+
+
+                    <p class="color-label">Color: <strong>Polar Bear Globe</strong></p>
+
+                    <ul class="swatches">
+                        <li class="swatch selected">
+                            <img src="https://m.media-amazon.com/images/I/41+LxDLcDkL._SS64_.jpg"
+                                alt="Polar Bear Globe">
+                            <span class="swatch-price">ILS 99.60</span>
+                        </li>
+                        <li class="swatch">
+                            <img src="https://m.media-amazon.com/images/I/51dKjxkf-OL._SS64_.jpg" alt="2 Trains">
+                            <span class="swatch-price">ILS 149.41</span>
+                        </li>
+                        <li class="swatch">
+                            <img src="https://m.media-amazon.com/images/I/51q4Rxlo1jL._SS64_.jpg" alt="3 Trains">
+                            <span class="swatch-price">ILS 242.40</span>
+                        </li>
+                        <li class="swatch">
+                            <img src="https://m.media-amazon.com/images/I/41h+7CqVV2L._SS64_.jpg"
+                                alt="Cardinal Lantern">
+                            <span class="swatch-price">ILS 86.31</span>
+                        </li>
+                        <li class="swatch">
+                            <img src="https://m.media-amazon.com/images/I/51eXZC5W3-L._SS64_.jpg" alt="Cardinal Three">
+                            <span class="swatch-price">ILS 99.60</span>
+                        </li>
+                        <li class="swatch">
+                            <img src="https://m.media-amazon.com/images/I/51uvZfpNgUL._SS64_.jpg" alt="Forest House">
+                            <span class="swatch-price">ILS 99.60</span>
+                        </li>
+                        <li class="swatch">
+                            <img src="https://m.media-amazon.com/images/I/515uaRgPRXL._SS64_.jpg"
+                                alt="Gingerbread Tree">
+                            <span class="swatch-price">ILS 76.35</span>
+                            <span class="old-price">ILS 82.99</span>
+                        </li>
+
+                        <li class="swatch">
+                            <img src="https://m.media-amazon.com/images/I/51enIsQTYaL._SS64_.jpg" alt="Nativity Angel">
+                            <span class="swatch-price">ILS 99.60</span>
+                        </li>
+
+                        <li class="swatch">
+                            <img src="https://m.media-amazon.com/images/I/51dLGXLLQ4L._SS64_.jpg" alt="Snow Scene">
+                            <span class="swatch-price">ILS 99.60</span>
+                        </li>
+                    </ul>
+
+                </section>
+
+                <!-- COLUMN 2, ROW 3: overview + about this item + details -->
+                <section>
+
+                    <table class="overview-table">
+                        <tr>
+                            <th>Brand</th>
+                            <td>DenicMic</td>
+                        </tr>
+                        <tr>
+                            <th>Material</th>
+                            <td>Acrylic, Plastic</td>
+                        </tr>
+                        <tr>
+                            <th>Color</th>
+                            <td>Polar Bear Globe</td>
+                        </tr>
+                        <tr>
+                            <th>Product Dimensions</th>
+                            <td>4.3"L x 4.3"W x 6.7"H</td>
+                        </tr>
+                        <tr>
+                            <th>Style</th>
+                            <td>Classic</td>
+                        </tr>
+                    </table>
+
+                    <hr>
+
+                    <h2 class="about-title">About this item</h2>
+
+                    <ul class="about-list">
+                        <li><strong>Christmas Snow Globe:</strong> The surface of the retro relief textured lantern is
+                            coated with white paint and waterproof coating. The built-in brushless motor rotates and
+                            drives the silver glitter to dance after being powered on, with warm white light. No shaking
+                            required - enjoy the winter scene.</li>
+                        <li><strong>Timer &amp; Music:</strong> Light up and music Mode / Only light up Mode. Each mode
+                            has a 6H timer, which allows the snow globe to turn on for 6 hours and turn off for 18
+                            hours,
+                            cycle every 24 hours, and will light on automatically at the same time next day.</li>
+                        <li><strong>Dual Power Supply:</strong> Powered by 3.5mm USB to DC cable (included) or 3 AAA
+                            1.5V
+                            batteries (not included).</li>
+                        <li><strong>Size:</strong> 10.2 x 4.5 x 2.6 inches and 2.0 pounds.</li>
+                        <li><strong>Christmas Decor:</strong> Suitable for tabletop, fireplace, centerpieces, wall,
+                            door,
+                            nightstand, patio, porch. Classic and elegant lantern design, it is not only an ideal
+                            Christmas gift, but also a great choice for home decorations, which can add warm, sweet and
+                            beautiful touches to the holiday.</li>
+                    </ul>
+
+                    <a href="#details" class="see-more">› See more product details</a>
+
+                    <a href="#" class="report-link">Report an issue with this product or seller</a>
+
+                    <hr>
+
+                </section>
+            </section>
+
+            <!-- COLUMN 3: buy box (spans all 3 rows) -->
+            <aside class="product-sidebar">
+                <section class="buy-box">
+                    <p class="price">
+                        <span class="price-symbol">ILS</span><span class="price-whole">99</span><span
+                            class="price-fraction">60</span>
+                    </p>
+
+                    <p class="buy-shipping">
+                        ILS 32.28 Shipping &amp; Import Charges to Canada
+                        <a href="#">Details</a>
+                    </p>
+
+                    <p class="buy-delivery">Delivery <strong>Monday, December 7</strong></p>
+
+                    <p class="buy-location">
+                        <svg class="location-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 22s8-7.6 8-13a8 8 0 1 0-16 0c0 5.4 8 13 8 13Z" />
+                            <circle cx="12" cy="9" r="3" />
+                        </svg>
+                        <a href="#">Deliver to Canada</a>
+                    </p>
+
+                    <p class="in-stock">In Stock</p>
+
+                    <label class="quantity" for="quantity">
+                        Quantity:
+                        <select id="quantity" name="quantity">
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                            <option>5</option>
+                        </select>
+                    </label>
+
+                    <button type="button" class="btn btn-cart">Add to Cart</button>
+                    <button type="button" class="btn btn-buy">Buy Now</button>
+
+                    <table class="seller-table">
+                        <tr>
+                            <th>Ships from</th>
+                            <td>Amazon</td>
+                        </tr>
+                        <tr>
+                            <th>Sold by</th>
+                            <td><a href="#">HONGCHANGCX</a></td>
+                        </tr>
+                        <tr>
+                            <th>Returns</th>
+                            <td><a href="#">FREE refund/replacement until Jan 31, 2027</a></td>
+                        </tr>
+                        <tr>
+                            <th>Payment</th>
+                            <td><a href="#">Secure transaction</a></td>
+                        </tr>
+                    </table>
+
+                    <label class="gift-option">
+                        See more
+                    </label>
+
+                    <hr>
+
+                    <button type="button" class="btn btn-list">Add to List</button>
+                </section>
+                <section class="cross-border-box">
+
+                    <h5 class="cross-border-title">
+                        <img src="https://m.media-amazon.com/images/I/01Ay6YMEAgL.gif" alt="">
+                        Shopping from Canada?
+                    </h5>
+
+                    <p>
+                        Save on shipping and get faster delivery on eligible
+                        products from Amazon.ca
+                    </p>
+
+                    <a href="https://www.amazon.ca/dp/B0GK8JNLLY" target="_blank" rel="noopener"
+                        class="amazon-ca-button">
+                        View on Amazon.ca
+                    </a>
+
+                </section>
+                <!-- SPONSORED PRODUCT -->
+                <a class="sponsored-product-link" href="https://www.amazon.com/dp/B0D8WG64F4" target="_blank"
+                    rel="noopener">
+
+                    <div class="sponsored-product-image">
+                        <img src="https://m.media-amazon.com/images/I/41t0PpzsBCL._AC_SR150,150_.jpg"
+                            alt="Princess Musical Snow Globe">
+                    </div>
+
+                    <div class="sponsored-product-details">
+
+                        <div class="sponsored-product-title">
+                            Snow Globe, Princess Musical Snow Globes with Crystal Ball & Colorful LED Lights, Auto
+                            Snowfall Fairy Tale Pumpkin Princess Snow Globe, Christmas Birthday Gifts for Girls, Kids,
+                            Home Table Decor
+                        </div>
+
+                        <div class="sponsored-product-review">
+                            <span>4.4</span>
+                            <span class="stars">★★★★☆</span>
+                            <span>9</span>
+                        </div>
+
+                        <div class="sponsored-product-price">
+                            <span class="currency">ILS</span>
+                            <span class="whole">58.</span><span class="fraction">05</span>
+                            <span class="prime">✓ prime</span>
+                        </div>
+
+                    </div>
+                </a>
+            </aside>
+        </section>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,88 @@
+/* ==============================
+   FREQUENTLY BOUGHT TOGETHER
+   (price, delivery, in-stock: global.css)
+============================== */
+.fbt-body {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 32px;
+}
+
+.fbt-items {
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    list-style: none;
+}
+
+.fbt-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    width: 200px;
+    font-size: 13px;
+}
+
+/* "+" between the two products */
+.fbt-item+.fbt-item::before {
+    content: "+";
+    position: absolute;
+    left: -30px;
+    top: 80px;
+    font-size: 28px;
+    color: #565959;
+}
+
+.fbt-item input {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.fbt-item img {
+    display: block;
+    width: 140px;
+    height: 140px;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.seller {
+    font-size: 12px;
+    color: #565959;
+}
+
+.fbt-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    width: 340px;
+    padding: 20px;
+    font-size: 14px;
+}
+
+.fbt-button {
+    width: 340px;
+    padding: 9px;
+    border: none;
+    border-radius: 100px;
+    background: #ffd814;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.fbt-button:hover {
+    background: #f7ca00;
+}
+
+.note {
+    display: flex;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #565959;
+}

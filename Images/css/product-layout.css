@@ -1,0 +1,60 @@
+/* ==============================
+   PRODUCT WRAPPER (3 COLUMNS)
+
+   [ GALLERY ] [ INFO       ] [ BUY BOX       ]
+   [ GALLERY ] [ PRICE      ] [ CROSS-BORDER  ]
+   [ GALLERY ] [ MORE       ] [ SPONSORED     ]
+
+   Column contents live in:
+     product-gallery.css  (column 1)
+     product-info.css     (column 2)
+     buy-box.css          (column 3)
+     sponsored-ads.css    (ads in columns 2 and 3)
+============================== */
+
+.product-wrapper {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.6fr) minmax(0, 1fr) minmax(260px, 300px);
+
+    gap: 24px;
+    align-items: start;
+
+    margin: 10px 20px;
+    color: #0f1111;
+}
+
+/* Column 2: Product information */
+.product-details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    min-width: 0;
+}
+
+/* Column 3: Purchase information */
+.product-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    min-width: 0;
+}
+
+/* Shared text helpers inside the product wrapper */
+.product-wrapper a {
+    color: #007185;
+    text-decoration: none;
+}
+
+.product-wrapper a:hover {
+    color: #c45500;
+    text-decoration: underline;
+}
+
+.product-wrapper hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 12px 0;
+}

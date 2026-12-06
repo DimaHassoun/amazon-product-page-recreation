@@ -1,0 +1,174 @@
+/* ==============================
+   SPONSORED AD BLOCKS (product wrapper)
+   Two intentionally different styles:
+     .ad-inline-*   horizontal card, middle column (below "About this item")
+     .ad-sidebar-*  vertical card, right sidebar
+============================== */
+
+/* ---- Horizontal ad (column 2, row 3) ---- */
+.ad-inline-link {
+    display: flex;
+    align-items: center;
+
+    width: 280px;
+    height: 134px;
+    box-sizing: border-box;
+    flex: 0 0 280px;
+
+    gap: 12px;
+    padding: 12px;
+
+    border: 1px solid #d5d9d9;
+    border-radius: 8px;
+    background: linear-gradient(to bottom, #fff, #f0f2f2);
+
+    text-decoration: none;
+    color: #0f1111;
+}
+
+.ad-inline-image {
+    flex: 0 0 110px;
+    width: 110px;
+    height: 110px;
+}
+
+.ad-inline-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.ad-inline-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+
+    flex: 1 0 0;
+    min-width: 0;
+    height: 100%;
+}
+
+.ad-inline-title {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.3;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.ad-inline-review {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    font-size: 12px;
+}
+
+.ad-inline-price {
+    display: flex;
+    align-items: flex-start;
+    margin: 0;
+    font-size: 18px;
+}
+
+.ad-inline-price .currency {
+    font-size: 12px;
+    margin-top: 4px;
+    margin-right: 3px;
+}
+
+.ad-inline-price .fraction {
+    font-size: 12px;
+}
+
+.ad-inline-price .prime {
+    font-size: 12px;
+    color: #1689a8;
+    margin-left: 6px;
+}
+
+/* ---- Vertical ad (right sidebar) ---- */
+.ad-sidebar-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #d5d9d9;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #0f1111;
+}
+
+.ad-sidebar-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.ad-sidebar-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.ad-sidebar-title {
+    font-size: 14px;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.ad-sidebar-review {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+}
+
+.ad-sidebar-price {
+    display: flex;
+    align-items: flex-start;
+    font-size: 18px;
+}
+
+.ad-sidebar-price .currency {
+    font-size: 11px;
+    margin-top: 4px;
+    margin-right: 3px;
+}
+
+.ad-sidebar-price .whole {
+    font-size: 20px;
+}
+
+.ad-sidebar-price .fraction {
+    font-size: 12px;
+    vertical-align: top;
+}
+
+.ad-sidebar-price .prime {
+    color: #1686a8;
+    font-size: 12px;
+    font-weight: bold;
+    margin-left: 4px;
+}
+
+/* ---- "Sponsored (i)" line under each ad ---- */
+.ad-feedback {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+    padding: 2px;
+    font-size: 11px;
+    color: #555;
+}

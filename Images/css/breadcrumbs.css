@@ -1,0 +1,32 @@
+/* ==============================
+   BREADCRUMB NAVIGATION
+============================== */
+
+.breadcrumbs {
+    padding: 12px 20px;
+    background-color: white;
+}
+
+.breadcrumbs ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    list-style: none;
+}
+
+.breadcrumbs li {
+    color: #565959;
+    font-size: 12px;
+}
+
+.breadcrumbs a {
+    color: #565959;
+    text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+    color: #c45500;
+    text-decoration: underline;
+}

@@ -1,0 +1,225 @@
+/* ==============================
+   GLOBAL
+   Reset, base elements, and styles genuinely shared
+   by more than one section of the page.
+   Load this file FIRST (and before the Material Icons
+   stylesheet link, which must stay last).
+============================== */
+
+/* ---- Reset & base ---- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-width: 1000px;
+    overflow-x: auto;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Icon font glyphs (search icon, share icon).
+   Material Icons' own stylesheet is linked after this file and
+   sets font-size: 24px, which is what the page currently shows. */
+.material-icons {
+    color: white;
+    font-size: 26px;
+}
+
+/* ---- Section headings (listing sections + product description) ---- */
+.section-heading {
+    margin-bottom: 12px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* ---- Star ratings (one definition for every section) ---- */
+.stars {
+    color: #de7921;
+    font-size: 15px;
+    letter-spacing: -1px;
+}
+
+/* ---- Location pin icon (header + buy box) ---- */
+.location-icon {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+/* ---- Sponsored label + info icon (listing headings, ad blocks) ---- */
+.sponsored-label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 6px 6px 6px 6px;
+    font-size: 12px;
+    font-weight: 400;
+    color: #565959;
+    display: inline;
+}
+
+.ad-info-icon {
+    display: inline-block;
+    width: 14px;
+    height: 12px;
+    background-image: url("https://m.media-amazon.com/images/G/01/ad-feedback/info_icon_1Xsprite.png");
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    vertical-align: text-bottom;
+}
+
+/* ---- Main price (info column + buy box) ---- */
+.price {
+    display: flex;
+    align-items: flex-start;
+    color: #0f1111;
+}
+
+.price-symbol {
+    font-size: 13px;
+    margin-top: 5px;
+    margin-right: 2px;
+}
+
+.price-whole {
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.price-fraction {
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.price-shipping,
+.buy-shipping {
+    font-size: 14px;
+    color: #565959;
+    margin-top: 4px;
+}
+
+/* ---- Listing price (product cards + frequently bought together) ---- */
+.listing-price {
+    display: flex;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.listing-price .symbol {
+    margin-top: 3px;
+    font-size: 11px;
+}
+
+.listing-price .whole {
+    font-size: 20px;
+}
+
+.listing-price .fraction {
+    margin-top: 3px;
+    font-size: 11px;
+}
+
+/* ---- Price / stock / delivery helpers shared by several sections ---- */
+.old-price {
+    margin: 3px 0 0;
+    color: #565959;
+    font-size: 11px;
+    text-decoration: line-through;
+}
+
+.delivery {
+    margin: 10px 0 0;
+    font-size: 12px;
+    line-height: 17px;
+}
+
+.delivery strong {
+    font-weight: 700;
+}
+
+.in-stock {
+    margin: 10px 0;
+    color: #007600;
+    font-size: 12px;
+}
+
+/* ==============================
+   PAGE NAVIGATION BUTTONS
+   Visual "previous / next page" controls (NOT a scrolling carousel).
+   Used by: Products related to this item, Deals on related products,
+   Similar items in new arrivals.
+   Size/position follow the reference: button top = 40% of the row.
+   Tweak the three variables to match DevTools exactly.
+============================== */
+.paged-row {
+    --page-btn-width: 35px;
+    --page-btn-height: 40px;
+    --page-btn-top: 40%;
+
+    position: relative;
+}
+
+.page-btn {
+    position: absolute;
+    top: var(--page-btn-top);
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--page-btn-width);
+    height: var(--page-btn-height);
+    padding: 0;
+
+    border: 1px solid #d5d9d9;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(15, 17, 17, 0.15);
+    cursor: pointer;
+}
+
+.page-btn:hover {
+    background: #f7fafa;
+    border-color: #888;
+}
+
+.page-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: #0f1111;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.page-btn--prev {
+    left: 0;
+}
+
+.page-btn--next {
+    right: 0;
+}
+/*-------------------------info-icon-----------*/
+.info-icon {
+  width: 24px;
+  height: 24px;
+  fill: #1557a8;
+  stroke: white;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

@@ -1,0 +1,87 @@
+/* ==============================
+   PRODUCT DESCRIPTION AREA
+   .product-description is a flex COLUMN holding the sections:
+     - Product description (A+ banners) + Videos   (this file)
+     - Product information                          (product-information.css)
+     - From the brand                               (brand-story.css)
+   Load this file BEFORE those two: its link styles are the base.
+============================== */
+
+.product-description {
+    display: flex;
+    flex-direction: column;
+    margin: 20px;
+    font-size: 14px;
+    color: #0f1111;
+}
+
+.product-description > section {
+    gap: 32px;
+
+    padding: 10px 0;
+    border-top: 1px solid #ddd;
+}
+
+.product-description a {
+    color: #007185;
+    text-decoration: none;
+}
+
+.product-description a:hover {
+    color: #c45500;
+    text-decoration: underline;
+}
+
+/* ---- Product description (A+ banners) ---- */
+.description-gallery {
+    display: flex;
+    flex-direction: column;
+}
+
+.description-gallery figure {
+    flex: 1 1 calc(50% - 16px);
+    min-width: 0;
+}
+
+.description-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ---- Videos ---- */
+.videos-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.videos-section h2 {
+    margin: 50px 0 0 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.videos-section p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.upload-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 8px;
+    padding: 6px 12px;
+    border: 1px solid #adb1b8;
+    border-radius: 8px;
+    color: #0f1111 !important;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.upload-button:hover {
+    background: #e7e9ec;
+    text-decoration: none !important;
+}

@@ -1,0 +1,111 @@
+/* ==============================
+   MORE PRODUCTS (below the product wrapper)
+   Wrapper + the three card-list sections:
+     Products related to this item, Deals on related products,
+     Similar items in new arrivals.
+   Frequently bought together: frequently-bought-together.css
+   Card prices, delivery, old price, stars: global.css
+============================== */
+.more-products-sec {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    margin: 24px 20px;
+    color: #0f1111;
+}
+
+.more-products-sec > section {
+    padding-top: 16px;
+    border-top: 1px solid #ddd;
+}
+
+.more-products-sec a {
+    color: #007185;
+    text-decoration: none;
+}
+
+.more-products-sec a:hover {
+    color: #c45500;
+    text-decoration: underline;
+}
+
+/* ==============================
+   CARD LIST
+   Cards sit in one row; paging is done with the
+   .page-btn buttons (see global.css).
+============================== */
+.card-list {
+    display: flex;
+    flex-direction: row;
+    gap: 18px;
+
+    padding-bottom: 8px;
+    list-style: none;
+    overflow-x: auto;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    flex: 0 0 165px;
+    font-size: 13px;
+}
+
+.card img {
+    display: block;
+    width: 165px;
+    height: 165px;
+    object-fit: contain;
+}
+
+.card-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+/* Ratings (stars: global.css) */
+.rating {
+    font-size: 12px;
+    color: #007185;
+}
+
+/* Price extras */
+.discount {
+    margin-right: 3px;
+    font-size: 13px;
+    color: #cc0c39;
+    align-self: center;
+}
+
+.shipping {
+    font-size: 12px;
+    color: #565959;
+}
+
+.coupon {
+    font-size: 11px;
+}
+
+/* Badges */
+.badge {
+    align-self: flex-start;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 12px;
+    color: white;
+}
+
+.badge-seller { background: #d14900; }
+.badge-choice { background: #161d26; }
+.badge-deal   { background: #cc0c39; }

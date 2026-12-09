@@ -2184,8 +2184,6 @@
             if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
 
             var MAX_ZOOM = 3;
-            var PANE_W = 680;
-            var PANE_H = 440;
 
             var lensW, lensH, zoom;
 
@@ -2194,11 +2192,14 @@
                 var h = img.clientHeight;
                 var availableWidth = Math.max(1, window.innerWidth - 20);
                 var availableHeight = Math.max(1, window.innerHeight - 20);
+                var paneStyles = window.getComputedStyle(pane);
+                var paneWidthLimit = parseFloat(paneStyles.getPropertyValue('--magnifier-pane-width'));
+                var paneHeightLimit = parseFloat(paneStyles.getPropertyValue('--magnifier-pane-height'));
 
                 zoom = Math.max(1, Math.min(MAX_ZOOM, (img.naturalWidth || w * MAX_ZOOM) / w));
 
-                lensW = Math.min(Math.min(PANE_W, availableWidth) / zoom, w);
-                lensH = Math.min(Math.min(PANE_H, availableHeight) / zoom, h);
+                lensW = Math.min(Math.min(paneWidthLimit, availableWidth) / zoom, w);
+                lensH = Math.min(Math.min(paneHeightLimit, availableHeight) / zoom, h);
 
                 lens.style.width = lensW + 'px';
                 lens.style.height = lensH + 'px';

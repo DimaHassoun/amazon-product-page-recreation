@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recreted by Dima-Amazon:Christmas-Decorations</title>
+    <title>Recreted by Dima:Christmas-Decorations</title>
     <link rel="icon" href="Images/icon.png">
 
     <link rel="stylesheet" href="css/global.css">
@@ -2180,30 +2180,31 @@
             var pane = document.getElementById('magnifierPane');
 
             if (!img || !lens || !pane) return;
+            document.body.appendChild(pane);
             if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
 
             var MAX_ZOOM = 3;
-            var PANE_W = 460;
-            var PANE_H = 280;
+            var PANE_W = 680;
+            var PANE_H = 440;
 
             var lensW, lensH, zoom;
 
             function setup() {
                 var w = img.clientWidth;
                 var h = img.clientHeight;
+                var availableWidth = Math.max(1, window.innerWidth - 20);
+                var availableHeight = Math.max(1, window.innerHeight - 20);
 
                 zoom = Math.max(1, Math.min(MAX_ZOOM, (img.naturalWidth || w * MAX_ZOOM) / w));
 
-                lensW = Math.min(PANE_W / zoom, w);
-                lensH = Math.min(PANE_H / zoom, h);
+                lensW = Math.min(Math.min(PANE_W, availableWidth) / zoom, w);
+                lensH = Math.min(Math.min(PANE_H, availableHeight) / zoom, h);
 
                 lens.style.width = lensW + 'px';
                 lens.style.height = lensH + 'px';
 
                 pane.style.width = lensW * zoom + 'px';
                 pane.style.height = lensH * zoom + 'px';
-                pane.style.top = wrapper.offsetTop + 'px';
-                pane.style.marginLeft = '10px';
                 pane.style.backgroundImage = 'url("' + (img.currentSrc || img.src) + '")';
                 pane.style.backgroundSize = w * zoom + 'px ' + h * zoom + 'px';
             }
@@ -2235,6 +2236,7 @@
             img.addEventListener('mousemove', move);
             img.addEventListener('mouseleave', hide);
             window.addEventListener('scroll', hide, { passive: true });
+            window.addEventListener('resize', hide);
         })();
     </script>
 </body>

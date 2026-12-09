@@ -2172,12 +2172,6 @@
             if (prevBtn) prevBtn.addEventListener("click", () => scrollCards(-1));
         });
 
-        /* ==============================
-        //    IMAGE MAGNIFIER (Amazon-style hover-to-zoom)
-        //    - hover the main image -> lens follows the cursor
-        //    - zoom pane (to the right) shows exactly the area under the lens
-        //    Needs: #magnifierLens (inside wrapper) and #magnifierPane (inside parent wrapper)
-        // ============================== */
         (function () {
             var wrapper = document.querySelector('.main-product_wrapper');
             var img = wrapper && wrapper.querySelector('img');
@@ -2185,10 +2179,10 @@
             var pane = document.getElementById('magnifierPane');
 
             if (!img || !lens || !pane) return;
-            if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return; // no hover on touch
+            if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
 
-            var MAX_ZOOM = 3;       // pane shows up to 3x the displayed size
-            var PANE_W = 460;       // max pane size (px)
+            var MAX_ZOOM = 3;
+            var PANE_W = 460;
             var PANE_H = 280;
 
             var lensW, lensH, zoom;
@@ -2197,17 +2191,14 @@
                 var w = img.clientWidth;
                 var h = img.clientHeight;
 
-                // never zoom past the real resolution of the image (avoids blur)
                 zoom = Math.max(1, Math.min(MAX_ZOOM, (img.naturalWidth || w * MAX_ZOOM) / w));
 
-                // lens covers the part of the image the pane can show; clamp to the image
                 lensW = Math.min(PANE_W / zoom, w);
                 lensH = Math.min(PANE_H / zoom, h);
 
                 lens.style.width = lensW + 'px';
                 lens.style.height = lensH + 'px';
 
-                // pane is exactly lens size x zoom, so lens and pane always match
                 pane.style.width = lensW * zoom + 'px';
                 pane.style.height = lensH * zoom + 'px';
                 pane.style.top = wrapper.offsetTop + 'px';
@@ -2219,7 +2210,6 @@
             function move(e) {
                 var rect = img.getBoundingClientRect();
 
-                // lens top-left inside the image, centred on the cursor and kept inside the image
                 var x = Math.min(Math.max(e.clientX - rect.left - lensW / 2, 0), rect.width - lensW);
                 var y = Math.min(Math.max(e.clientY - rect.top - lensH / 2, 0), rect.height - lensH);
 
@@ -2243,7 +2233,7 @@
             img.addEventListener('mouseenter', show);
             img.addEventListener('mousemove', move);
             img.addEventListener('mouseleave', hide);
-            window.addEventListener('scroll', hide, { passive: true }); // gallery is sticky: avoid a stale pane
+            window.addEventListener('scroll', hide, { passive: true });
         })();
     </script>
 </body>

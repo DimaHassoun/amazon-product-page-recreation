@@ -29,7 +29,6 @@
     font-size: 14px;
 }
 
-/* Combined result of the two old .product-rating definitions */
 .product-rating {
     display: flex;
     align-items: center;

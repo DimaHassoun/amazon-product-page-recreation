@@ -32,12 +32,13 @@
     pointer-events: none;   /* keep mouse events on the image underneath */
 }
 
-/* Zoom pane: opens to the right of the gallery, over the product details */
+/* Detached zoom pane fixed to the viewport corner */
 #magnifierPane {
     display: none;
-    position: absolute;     /* inside .product-gallery (sticky = positioned) */
-    left: 100%;
-    z-index: 100;
+    position: fixed;
+    right: 10px;
+    bottom: 10px;
+    z-index: 1000;
     box-sizing: border-box;
     border: 1px solid #d5d9d9;
     background-color: #fff;

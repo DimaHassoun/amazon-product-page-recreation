@@ -15,7 +15,7 @@
     color: #0f1111;
 }
 
-.more-products-sec > section {
+.more-products-sec>section {
     padding-top: 16px;
     border-top: 1px solid #ddd;
 }
@@ -35,14 +35,34 @@
    Cards sit in one row; paging is done with the
    .page-btn buttons (see global.css).
 ============================== */
+.related-header {
+    display: flex;
+    justify-content: space-between;
+}
+
+.page-count {
+    display: rele;
+    font-size: 14px;
+}
+
 .card-list {
     display: flex;
     flex-direction: row;
     gap: 18px;
-
-    padding-bottom: 8px;
+    justify-content: center;
+    margin: 0px 40px 0px 40px;
     list-style: none;
     overflow-x: auto;
+}
+
+@media (max-width: 900px) {
+    .card-list {
+        justify-content: flex-start;
+    }
+}
+
+.similar-brands .card-list{
+       justify-content: flex-start;
 }
 
 .card {
@@ -106,6 +126,40 @@
     color: white;
 }
 
-.badge-seller { background: #d14900; }
-.badge-choice { background: #161d26; }
-.badge-deal   { background: #cc0c39; }
+.badge-seller {
+    background: #d14900;
+}
+
+.badge-choice {
+    background: #161d26;
+}
+
+.badge-deal {
+    background: #cc0c39;
+}
+/* ---- Extras used by "Customers who viewed this item also viewed" ---- */
+
+/* Only the price is struck through, not the "Typical:" label */
+.old-price.typical {
+    text-decoration: none;
+}
+
+.offers {
+    font-size: 13px;
+}
+
+.offers .listing-price {
+    display: inline-flex;
+}
+
+.claimed {
+    font-size: 11px;
+    color: #565959;
+}
+
+.related-second {
+    margin: 44px 20px 20px;
+    padding-top: 20px;
+    border-top: 2px solid #ddd;
+    
+}

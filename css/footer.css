@@ -1,0 +1,50 @@
+/* ==============================
+   FOOTER
+   "Back to top" bar + cardboard link card.
+============================== */
+
+.site-footer {
+    min-width: 1000px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    color: #0f1111;
+    text-align: center;
+}
+
+.back-to-top {
+    display: block;
+    padding: 15px 0;
+    background:#E2AC7D;
+    color: black;
+    font-size: 13px;
+}
+
+.back-to-top:hover {
+   text-decoration: underline;
+}
+
+.footer-card {
+    padding: 28px 20px 24px;
+    background: #edbb81;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 24px;
+    margin-bottom: 14px;
+    list-style: none;
+}
+
+.footer-links a {
+    font-size: 12px;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.footer-copyright {
+    font-size: 12px;
+}

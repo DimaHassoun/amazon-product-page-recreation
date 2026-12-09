@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Recreted by Dima-Amazon:Christmas-Decorations</title>
+    <link rel="icon" href="Images/icon.png">
 
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/site-header.css">
@@ -20,6 +21,10 @@
     <link rel="stylesheet" href="css/product-description.css">
     <link rel="stylesheet" href="css/product-information.css">
     <link rel="stylesheet" href="css/brand-story.css">
+    <link rel="stylesheet" href="css/customer-reviews.css">
+    <link rel="stylesheet" href="css/similar-brands.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/magnifier.css">
     <!-- Keep last: its .material-icons rule sets the icon size used by the page -->
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 </head>
@@ -129,8 +134,8 @@
         </nav>
 
     </header>
+    <!-- Main -->
     <main>
-
         <nav class="breadcrumbs" aria-label="Breadcrumb">
 
             <ul>
@@ -152,18 +157,22 @@
             </ul>
 
         </nav>
-
+        <!--Grid-->
         <section class="product-wrapper">
             <!-- COLUMN 1: sticky gallery (spans all 3 rows) -->
             <section class="product-gallery">
 
-                <button class="share-button" aria-label="Share product">
-                    <span class="material-icons">share</span>
-                </button>
                 <section class="main-product-image">
-                    <img src="https://m.media-amazon.com/images/I/81fBlpNpeeL._AC_SL1500_.jpg"
-                        alt="DenicMic Polar Bear Snow Globe">
+                    <button class="share-button" aria-label="Share product">
+                        <span class="material-icons">share</span>
+                    </button>
+                    <section class="main-product_wrapper">
+                        <img src="https://m.media-amazon.com/images/I/81fBlpNpeeL._AC_SL1500_.jpg"
+                            alt="DenicMic Polar Bear Snow Globe">
+                        <section id="magnifierLens"></section>
+                    </section>
                 </section>
+                <span class="full-view">Click to see full view</span>
                 <section class="thumbnail-list" aria-label="Product images">
                     <button class="thumbnail active" aria-label="View image 1">
                         <img src="https://m.media-amazon.com/images/I/41+LxDLcDkL._AC_US100_.jpg" alt="">
@@ -189,7 +198,10 @@
                             alt="">
                     </button>
                 </section>
+                <!--Magnifier-->
+                <section id="magnifierPane" aria-hidden="true"></section>
             </section>
+            <!-- COLUMN 2-->
             <section class="product-details">
                 <!-- COLUMN 2, ROW 1: title / rating -->
                 <section>
@@ -292,7 +304,6 @@
 
                 <!-- COLUMN 2, ROW 3: overview + about this item + details -->
                 <section>
-
                     <table class="overview-table">
                         <tr>
                             <th>Brand</th>
@@ -376,10 +387,10 @@
 
                         </section>
                     </a>
-                    <div class="ad-feedback">
+                    <section class="ad-feedback">
                         <span>Sponsored</span>
                         <span class="ad-info-icon" aria-hidden="true"></span>
-                    </div>
+                    </section>
 
                 </section>
             </section>
@@ -471,37 +482,37 @@
                 <!-- SPONSORED PRODUCT -->
                 <a class="ad-sidebar-link" href="https://www.amazon.com/dp/B0D8WG64F4" target="_blank" rel="noopener">
 
-                    <div class="ad-sidebar-image">
+                    <section class="ad-sidebar-image">
                         <img src="https://m.media-amazon.com/images/I/41t0PpzsBCL._AC_SR150,150_.jpg"
                             alt="Princess Musical Snow Globe">
-                    </div>
+                    </section>
 
-                    <div class="ad-sidebar-details">
+                    <section class="ad-sidebar-details">
 
-                        <div class="ad-sidebar-title">
+                        <section class="ad-sidebar-title">
                             Snow Globe, Princess Musical Snow Globes with Crystal Ball & Colorful LED Lights, Auto
                             Snowfall Fairy Tale Pumpkin Princess Snow Globe, Christmas Birthday Gifts for Girls, Kids,
                             Home Table Decor
-                        </div>
+                        </section>
 
-                        <div class="ad-sidebar-review">
+                        <section class="ad-sidebar-review">
                             <span>4.4</span>
                             <span class="stars">★★★★☆</span>
                             <span>9</span>
-                        </div>
+                        </section>
 
-                        <div class="ad-sidebar-price">
+                        <section class="ad-sidebar-price">
                             <span class="currency">ILS</span>
                             <span class="whole">58.</span><span class="fraction">05</span>
                             <span class="prime">✓ prime</span>
-                        </div>
+                        </section>
 
-                    </div>
+                    </section>
                 </a>
-                <div class="ad-feedback">
+                <section class="ad-feedback">
                     <span>Sponsored</span>
                     <span class="ad-info-icon" aria-hidden="true"></span>
-                </div>
+                </section>
             </aside>
         </section>
 
@@ -510,11 +521,16 @@
 
             <!-- SECTION 1: sponsored related products -->
             <section class="related" aria-labelledby="related-title">
-                <h2 id="related-title" class="section-heading">
-                    Products related to this item <small><span class="sponsored-label">Sponsored</span>
-                    <span class="ad-info-icon" aria-hidden="true"></span></small>
-                </h2>
-                <div class="paged-row">
+                <section class="related-header">
+                    <h2 id="related-title" class="section-heading">
+                        Products related to this item <small><span class="sponsored-label">Sponsored</span><span
+                                class="ad-info-icon" aria-hidden="true"></span></small>
+                    </h2>
+                    <span class="page-count">Page 1 of 58</span>
+                </section>
+
+
+                <section class="paged-row">
                     <button type="button" class="page-btn page-btn--prev" aria-label="Previous page">
                         <svg viewBox="0 0 16 16" aria-hidden="true">
                             <polyline points="10 3 5 8 10 13" />
@@ -639,14 +655,14 @@
                             <polyline points="6 3 11 8 6 13" />
                         </svg>
                     </button>
-                </div>
+                </section>
             </section>
 
             <!-- SECTION 2: frequently bought together -->
             <section class="fbt" aria-labelledby="fbt-title">
                 <h2 id="fbt-title" class="section-heading">Frequently bought together</h2>
 
-                <div class="fbt-body">
+                <section class="fbt-body">
                     <ul class="fbt-items">
                         <li class="fbt-item">
                             <input type="checkbox" id="fbt-1" checked>
@@ -687,7 +703,7 @@
                             <span>These items are shipped from and sold by different sellers.</span>
                         </p>
                     </aside>
-                </div>
+                </section>
             </section>
 
             <!-- SECTION 3: deals on related products -->
@@ -697,7 +713,7 @@
                             class="ad-info-icon" aria-hidden="true"></span></small>
                 </h2>
 
-                <div class="paged-row">
+                <section class="paged-row">
                     <button type="button" class="page-btn page-btn--prev" aria-label="Previous page">
                         <svg viewBox="0 0 16 16" aria-hidden="true">
                             <polyline points="10 3 5 8 10 13" />
@@ -843,14 +859,14 @@
                             <polyline points="6 3 11 8 6 13" />
                         </svg>
                     </button>
-                </div>
+                </section>
             </section>
 
             <!-- SECTION 4: similar items in new arrivals -->
             <section class="arrivals" aria-labelledby="arrivals-title">
                 <h2 id="arrivals-title" class="section-heading">Similar items in new arrivals</h2>
 
-                <div class="paged-row">
+                <section class="paged-row">
                     <button type="button" class="page-btn page-btn--prev" aria-label="Previous page">
                         <svg viewBox="0 0 16 16" aria-hidden="true">
                             <polyline points="10 3 5 8 10 13" />
@@ -960,7 +976,7 @@
                             <polyline points="6 3 11 8 6 13" />
                         </svg>
                     </button>
-                </div>
+                </section>
             </section>
 
         </section>
@@ -970,10 +986,10 @@
         <section class="sustainability-section" aria-labelledby="sustain-title">
 
             <header class="sustainability-intro">
-                <div class="intro-heading">
+                <section class="intro-heading">
                     <img src="https://m.media-amazon.com/images/I/01GK70BG4uL.svg" alt="" width="24" height="24">
                     <h2 id="sustain-title">Sustainability features</h2>
-                </div>
+                </section>
 
                 <p>
                     This product has sustainability features recognized by trusted certifications.
@@ -995,10 +1011,10 @@
             </article>
             <a>
                 <img src="https://m.media-amazon.com/images/I/21AGu0JFvKL.svg" alt="Climate Pledge Friendly">
-                <div>
+                <section>
                     <span>Discover more products with sustainability features.&nbsp;</span>
                     <span class="learn-more">Learn more</span>
-                </div>
+                </section>
             </a>
 
         </section>
@@ -1008,7 +1024,7 @@
             <!-- SECTION 2: product description (A+ banners) -->
             <section>
                 <h2 class="section-heading">Product description</h2>
-                <div class="description-gallery">
+                <section class="description-gallery">
                     <figure>
                         <img src="https://m.media-amazon.com/images/S/aplus-media-library-service-media/1e1860e8-a601-4b07-bb28-eb4b366b2e64.__CR0,0,1464,600_PT0_SX1464_V1___.jpg"
                             alt="Snow Globe Lantern">
@@ -1025,7 +1041,7 @@
                         <img src="https://m.media-amazon.com/images/S/aplus-media-library-service-media/cd05153f-318d-4cf8-81b3-efd9b727478b.__CR0,0,1464,600_PT0_SX1464_V1___.jpg"
                             alt="Snow Globe Lantern">
                     </figure>
-                </div>
+                </section>
                 <span class="videos-section">
                     <h2 id="videos-title">Videos</h2>
                     <p>Help others learn more about this product by uploading a video!</p>
@@ -1036,8 +1052,8 @@
             <!-- SECTION 4: product information -->
             <section aria-labelledby="info-title">
                 <h2 id="info-title" class="section-heading">Product information</h2>
-                <div class="info-section">
-                    <div class="info-column">
+                <section class="info-section">
+                    <section class="info-column">
                         <details open>
                             <summary>Item details</summary>
                             <table>
@@ -1086,21 +1102,28 @@
                             </table>
                         </details>
 
-                        <section>
-                            <h3>Warranty &amp; Support</h3>
-                            <p><strong>Product Warranty:</strong> For warranty information about this product, please
-                                <a>click
-                                    here</a>
-                            </p>
-                        </section>
+                        <section class="Warranty_Support_Feedback">
 
-                        <section>
-                            <h3>Feedback</h3>
-                            <p>Would you like to <a>tell us about a lower price?</a></p>
+                            <dl>
+                                <dt>
+                                    <h3>Warranty &amp; Support</h3>
+                                </dt>
+                                <dd><strong>Product Warranty:</strong> For warranty information about this product,
+                                    please
+                                    <a>click
+                                        here</a>
+                                </dd>
+                            </dl>
+                            <dl>
+                                <dt>
+                                    <h3>Feedback</h3>
+                                </dt>
+                                <dd>Would you like to <a>tell us about a lower price?</a></dd>
+                            </dl>
                         </section>
-                    </div>
+                    </section>
 
-                    <div class="info-column">
+                    <section class="info-column">
                         <details open>
                             <summary>Materials &amp; Care</summary>
                             <table>
@@ -1145,8 +1168,8 @@
                                 </tr>
                             </table>
                         </details>
-                    </div>
-                </div>
+                    </section>
+                </section>
             </section>
 
             <section>
@@ -1155,24 +1178,24 @@
                 <section class="brand-section">
                     <h2>From the brand</h2>
 
-                    <div class="brand-story">
+                    <section class="brand-story">
 
                         <!-- Hero image -->
-                        <div class="brand-hero">
+                        <section class="brand-hero">
                             <img src="https://m.media-amazon.com/images/S/aplus-media-library-service-media/567c22ad-90d9-49f3-8cac-a06ce4215203.__CR0,0,1464,625_PT0_SX1464_V1___.jpg"
                                 alt="Solar Lights Outdoor">
-                        </div>
+                        </section>
 
-                        <div class="brand-carousel">
+                        <section class="brand-carousel">
                             <button class="brand-carousel-btn prev" aria-label="Previous cards">
                                 &lt;
                             </button>
                             <!-- Brand cards -->
-                            <div class="brand-cards">
+                            <section class="brand-cards">
 
                                 <!-- Card 1 -->
                                 <article class="brand-card">
-                                    <div class="brand-image-grid">
+                                    <section class="brand-image-grid">
                                         <img src="https://m.media-amazon.com/images/I/518H6brV3aL.__AC_SR166,182___.jpg"
                                             alt="Christmas solar lights">
                                         <img src="https://m.media-amazon.com/images/I/51UcxaDB5GL.__AC_SR166,182___.jpg"
@@ -1181,17 +1204,17 @@
                                             alt="Pathway solar lights">
                                         <img src="https://m.media-amazon.com/images/I/51GIvI2leiL.__AC_SR166,182___.jpg"
                                             alt="Garden solar lights">
-                                    </div>
+                                    </section>
 
-                                    <div class="brand-card-text">
+                                    <section class="brand-card-text">
                                         <h3>Christmas Decorations Outdoor</h3>
                                         <a href="#">Visit the Store</a>
-                                    </div>
+                                    </section>
                                 </article>
 
                                 <!-- Card 2 -->
                                 <article class="brand-card">
-                                    <div class="brand-image-grid">
+                                    <section class="brand-image-grid">
                                         <img src="https://m.media-amazon.com/images/I/51m4wNyYntL.__AC_SR166,182___.jpg"
                                             alt="Solar spot lights">
                                         <img src="https://m.media-amazon.com/images/I/61Se-HWw0TL.__AC_SR166,182___.jpg"
@@ -1200,17 +1223,17 @@
                                             alt="Halloween pathway lights">
                                         <img src="https://m.media-amazon.com/images/I/41QY%2BCwcCzL.__AC_SR166,182___.jpg"
                                             alt="Garden pathway lights">
-                                    </div>
+                                    </section>
 
-                                    <div class="brand-card-text">
+                                    <section class="brand-card-text">
                                         <h3>Outdoor Decor for Yard</h3>
                                         <a href="#">Visit the Store</a>
-                                    </div>
+                                    </section>
                                 </article>
 
                                 <!-- Card 3 -->
                                 <article class="brand-card">
-                                    <div class="brand-image-grid">
+                                    <section class="brand-image-grid">
                                         <img src="https://m.media-amazon.com/images/I/51uvZfpNgUL.__AC_SR166,182___.jpg"
                                             alt="Snowy cabin snow globe">
                                         <img src="https://m.media-amazon.com/images/I/41h%2B7CqVV2L.__AC_SR166,182___.jpg"
@@ -1219,17 +1242,17 @@
                                             alt="Christmas train snow globe">
                                         <img src="https://m.media-amazon.com/images/I/41%2BLxDLcDkL.__AC_SR166,182___.jpg"
                                             alt="Polar bear snow globe">
-                                    </div>
+                                    </section>
 
-                                    <div class="brand-card-text">
+                                    <section class="brand-card-text">
                                         <h3>Christmas Snow Globe Lantern</h3>
                                         <a href="#">Visit the Store</a>
-                                    </div>
+                                    </section>
                                 </article>
 
                                 <!-- Card 4 -->
                                 <article class="brand-card">
-                                    <div class="brand-image-grid">
+                                    <section class="brand-image-grid">
                                         <img src="https://m.media-amazon.com/images/I/41yLf%2BHuUWL.__AC_SR166,182___.jpg"
                                             alt="Solar deck lights">
                                         <img src="https://m.media-amazon.com/images/I/51BpjsjMpTL.__AC_SR166,182___.jpg"
@@ -1238,12 +1261,12 @@
                                             alt="Solar step lights">
                                         <img src="https://m.media-amazon.com/images/I/51axZ6gincL.__AC_SR166,182___.jpg"
                                             alt="Outdoor fence lights">
-                                    </div>
+                                    </section>
 
-                                    <div class="brand-card-text">
+                                    <section class="brand-card-text">
                                         <h3>Fence Deck Step Decor</h3>
                                         <a href="#">Visit the Store</a>
-                                    </div>
+                                    </section>
                                 </article>
 
                                 <!-- Card 5: Image background -->
@@ -1258,41 +1281,961 @@
                                         alt="Outdoor solar deck lights">
                                 </article>
 
-                            </div>
+                            </section>
                             <button class="brand-carousel-btn next" aria-label="Next cards">
                                 &gt;
                             </button>
-                        </div>
-                    </div>
+                        </section>
+                    </section>
                 </section>
+
 
             </section>
         </section>
+        <section class="related-second">
+
+            <section class="related-header">
+                <h2 id="related-title" class="section-heading">
+                    Products related to this item
+                    <small>
+                        <span class="sponsored-label">Sponsored</span><span class="ad-info-icon"
+                            aria-hidden="true"></span></small>
+                </h2>
+
+                <span class="page-count">Page 1 of 58</span>
+            </section>
+
+            <div class="paged-row">
+
+                <button type="button" class="page-btn page-btn--prev" aria-label="Previous page">
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                        <polyline points="10 3 5 8 10 13" />
+                    </svg>
+                </button>
+
+                <ul class="card-list">
+
+                    <!-- Product 1 -->
+                    <li class="card">
+                        <a>
+                            <img src="https://m.media-amazon.com/images/I/81UZAo6j1CL._AC_UF480,480_SR480,480_.jpg"
+                                alt="Lighted rotating Christmas tree snow globe">
+
+                            <h3 class="card-title">
+                                12.6" Lighted Rotating Christmas Tree with Swirling
+                                Glitter & Star Topper | 360° Spinning Base,
+                                Snow Globe Effect. USB & Battery Powered.
+                                Holiday Decor
+                            </h3>
+                        </a>
+
+                        <p class="rating">
+                            <span class="stars" aria-label="5.0 out of 5 stars">★★★★★</span>
+                            <span>1</span>
+                        </p>
+
+                        <p class="listing-price">
+                            <span class="symbol">ILS</span>
+                            <span class="whole">170</span>
+                            <span class="fraction">79</span>
+                        </p>
+
+                        <p class="delivery">Delivery <strong>Wed, Dec 16</strong></p>
+                    </li>
+
+                    <!-- Product 2 -->
+                    <li class="card">
+                        <a>
+                            <img src="https://m.media-amazon.com/images/I/71dQAjP7uUL._AC_UF480,480_SR480,480_.jpg"
+                                alt="Snowman snow globe candle holder">
+
+                            <h3 class="card-title">
+                                Timeflies Snowman Snow Globe Candle Holder,
+                                9.7 in Black Christmas Decor | Snowman with
+                                cardinal and bunny, frosted birdhouse,
+                                black candle-holder base, 6H timer
+                            </h3>
+                        </a>
+
+                        <p class="rating">
+                            <span class="stars" aria-label="5.0 out of 5 stars">★★★★★</span>
+                            <span>16</span>
+                        </p>
+
+                        <p class="listing-price">
+                            <span class="symbol">ILS</span>
+                            <span class="whole">102</span>
+                            <span class="fraction">46</span>
+                        </p>
+
+                        <p class="delivery">Delivery <strong>Mon, Dec 7</strong></p>
+                    </li>
+
+                    <!-- Product 3 -->
+                    <li class="card">
+                        <a>
+                            <img src="https://m.media-amazon.com/images/I/71Zld5G8W1L._AC_UF480,480_SR480,480_.jpg"
+                                alt="Christmas snow globe lantern with snowman family">
+
+                            <h3 class="card-title">
+                                Christmas Snow Globe Lantern with 8 Holiday
+                                Music, USB/Battery Powered 6H Timer,
+                                Glitter Snowfall Snowman Family Scene
+                            </h3>
+                        </a>
+
+                        <p class="rating">
+                            <span class="stars" aria-label="4.4 out of 5 stars">★★★★☆</span>
+                            <span>95</span>
+                        </p>
+
+                        <p class="listing-price">
+                            <span class="discount">-10%</span>
+                            <span class="symbol">ILS</span>
+                            <span class="whole">122</span>
+                            <span class="fraction">96</span>
+                        </p>
+
+                        <p class="old-price">Typical: <s>ILS 136.63</s></p>
+
+                        <p class="delivery">Delivery <strong>Mon, Dec 7</strong></p>
+                    </li>
+
+                    <!-- Product 4 -->
+                    <li class="card">
+                        <a>
+                            <img src="https://m.media-amazon.com/images/I/71gsKx+I9kL._AC_UF480,480_SR480,480_.jpg"
+                                alt="Musical Christmas snow globe with snowman">
+
+                            <h3 class="card-title">
+                                Christmas Snow Globes Snowman Decor,
+                                Musical Glitter Globe Light Up 6H Timer,
+                                Cardinal Mailbox Village Snowman
+                            </h3>
+                        </a>
+
+                        <p class="rating">
+                            <span class="stars" aria-label="5.0 out of 5 stars">★★★★★</span>
+                            <span>582</span>
+                        </p>
+
+                        <p class="listing-price">
+                            <span class="discount">-27%</span>
+                            <span class="symbol">ILS</span>
+                            <span class="whole">75</span>
+                            <span class="fraction">13</span>
+                        </p>
+
+                        <p class="old-price">List Price: <s>ILS 102.46</s></p>
+
+                        <p class="delivery">Delivery <strong>Mon, Dec 7</strong></p>
+                    </li>
+
+                    <!-- Product 5 -->
+                    <li class="card">
+                        <a>
+                            <img src="https://m.media-amazon.com/images/I/616E7UQQQrL._AC_UF480,480_SR480,480_.jpg"
+                                alt="Two skiers snow globe candle lamp">
+
+                            <h3 class="card-title">
+                                Gulliva Two Skiers Snow Globe Candle Winter
+                                Tabletop Centerpiece Lamp | Warm White LED
+                                & Swirling Glitter, 6H Timer
+                            </h3>
+                        </a>
+
+                        <p class="rating">
+                            <span class="stars" aria-label="5.0 out of 5 stars">★★★★★</span>
+                            <span>2</span>
+                        </p>
+
+                        <p class="listing-price">
+                            <span class="symbol">ILS</span>
+                            <span class="whole">119</span>
+                            <span class="fraction">54</span>
+                        </p>
+
+                        <p class="delivery">Delivery <strong>Wed, Dec 16</strong></p>
+                    </li>
+
+                    <!-- Product 6 -->
+                    <li class="card">
+                        <a>
+                            <img src="https://m.media-amazon.com/images/I/719BXiGAXPL._AC_UF480,480_SR480,480_.jpg"
+                                alt="Christmas polar bear snow globe">
+
+                            <h3 class="card-title">
+                                Bdor Christmas Snow Globe, Polar Bear
+                                Electroplated Base Musical Snow Globe |
+                                8 Christmas Songs, Swirling Glitter,
+                                Color Changing Lights
+                            </h3>
+                        </a>
+
+                        <p class="rating">
+                            <span class="stars" aria-label="4.4 out of 5 stars">★★★★☆</span>
+                            <span>312</span>
+                        </p>
+
+                        <p class="badge badge-choice">Amazon's Choice</p>
+
+                        <p class="listing-price">
+                            <span class="symbol">ILS</span>
+                            <span class="whole">122</span>
+                            <span class="fraction">96</span>
+                        </p>
+
+                        <p class="delivery">Delivery <strong>Dec 14 - 18</strong></p>
+                    </li>
+
+                    <!-- Product 7 -->
+                    <li class="card">
+                        <a>
+                            <img src="https://m.media-amazon.com/images/I/61gpFLEEThL._AC_UF480,480_SR480,480_.jpg"
+                                alt="Christmas tree snow globe lantern">
+
+                            <h3 class="card-title">
+                                Gulliva Christmas Tree Snow Globe Lantern,
+                                Snowman with Warm LED & Timer | Warm White
+                                Light and Swirling Glitter
+                            </h3>
+                        </a>
+
+                        <p class="rating">
+                            <span class="stars" aria-label="4.4 out of 5 stars">★★★★☆</span>
+                            <span>18</span>
+                        </p>
+
+                        <p class="listing-price">
+                            <span class="symbol">ILS</span>
+                            <span class="whole">146</span>
+                            <span class="fraction">87</span>
+                        </p>
+
+                        <p class="delivery">Delivery <strong>Mon, Dec 7</strong></p>
+                    </li>
+
+                </ul>
+
+                <button type="button" class="page-btn page-btn--next" aria-label="Next page">
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                        <polyline points="6 3 11 8 6 13" />
+                    </svg>
+                </button>
+
+            </div>
+        </section>
+        
+        <section class="similar-brands" aria-labelledby="brands-title">
+            <section class="related-header">
+                <h2 id="brands-title" class="section-heading">
+                    Similar brands on Amazon <small><span class="sponsored-label">Sponsored</span><span
+                            class="ad-info-icon" aria-hidden="true"></span></small>
+                </h2>
+                <span class="page-count">Page 1 of 2</span>
+            </section>
+
+            <section class="paged-row">
+                <button type="button" class="page-btn page-btn--prev" aria-label="Previous page">
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                        <polyline points="10 3 5 8 10 13" />
+                    </svg>
+                </button>
+                <ul class="card-list">
+                    <li class="video-card">
+                        <video controls muted playsinline preload="none"
+                            poster="https://m.media-amazon.com/images/S/al-na-9d5791cf-3faf/5922d09a-e6f7-4c32-a6ec-0fefe2105820.mp4/r/THUMBNAIL_360P_FRAME_3_CAPTURE_2.JPG"
+                            src="https://m.media-amazon.com/images/S/al-na-9d5791cf-3faf/5922d09a-e6f7-4c32-a6ec-0fefe2105820.mp4/productVideoOptimized.mp4"
+                            aria-label="Sponsored product video"></video>
+                        <section class="video-card-product">
+                            <a class="video-card-image">
+                                <img src="https://m.media-amazon.com/images/I/51th1qj+EqL._AC_SR100,100_QL65_.jpg"
+                                    alt="">
+                            </a>
+                            <section class="video-card-details">
+                                <h3 class="card-title">MUMTOP Polar Bear Christmas Snow Globe Music Box with Color
+                                    Changing Lights | Automatic Snowfall Globe With 8 Songs, Color-Changing Lights,
+                                    Warm Light Mode, Polar Bear Scene And 3 AAA Power</h3>
+                                <p class="rating"><span>4.3</span> <span class="stars"
+                                        aria-label="4.3 out of 5 stars">★★★★☆</span> <span>97</span></p>
+                                <p class="listing-price"><span class="symbol">$</span><span class="whole">29</span><span
+                                        class="fraction">99</span></p>
+                                <p class="old-price typical">Typical: <s>$35.99</s></p>
+                            </section>
+                        </section>
+                    </li>
+                    <li class="video-card">
+                        <video controls muted playsinline preload="none"
+                            poster="https://m.media-amazon.com/images/S/al-na-9d5791cf-3faf/64461e88-7c10-4f25-a3a1-6743f68abaa8.mp4/r/THUMBNAIL_360P_FRAME_3_CAPTURE_2.JPG"
+                            src="https://m.media-amazon.com/images/S/al-na-9d5791cf-3faf/64461e88-7c10-4f25-a3a1-6743f68abaa8.mp4/productVideoOptimized.mp4"
+                            aria-label="Sponsored product video"></video>
+                        <section class="video-card-product">
+                            <a class="video-card-image">
+                                <img src="https://m.media-amazon.com/images/I/41h+7CqVV2L._AC_SR100,100_QL65_.jpg"
+                                    alt="">
+                            </a>
+                            <section class="video-card-details">
+                                <h3 class="card-title">DenicMic Cardinal Snow Globe Christmas Decorations Indoor
+                                    White Lantern | Automatic Swirling Glitter Musical Snow Globe with 6H Timer,
+                                    USB/Battery-Powered Cardinal Winter Scene 9.1 Inch</h3>
+                                <p class="rating"><span>4.6</span> <span class="stars"
+                                        aria-label="4.6 out of 5 stars">★★★★★</span> <span>214</span></p>
+                                <p class="listing-price"><span class="symbol">$</span><span class="whole">24</span><span
+                                        class="fraction">69</span></p>
+                                <p class="old-price typical">List: <s>$25.99</s></p>
+                            </section>
+                        </section>
+                    </li>
+                    <li class="video-card">
+                        <video controls muted playsinline preload="none"
+                            poster="https://m.media-amazon.com/images/S/al-na-9d5791cf-3faf/c2619af3-d4eb-4e3a-ab2f-309aa20ca926.mp4/r/THUMBNAIL_360P_FRAME_3_CAPTURE_2.JPG"
+                            src="https://m.media-amazon.com/images/S/al-na-9d5791cf-3faf/c2619af3-d4eb-4e3a-ab2f-309aa20ca926.mp4/productVideoOptimized.mp4"
+                            aria-label="Sponsored product video"></video>
+                        <section class="video-card-product">
+                            <a class="video-card-image">
+                                <img src="https://m.media-amazon.com/images/I/41e+-MMPPML._AC_SR100,100_QL65_.jpg"
+                                    alt="">
+                            </a>
+                            <section class="video-card-details">
+                                <h3 class="card-title">Bdor Christmas Snow Globe, Animated Train &amp; Santa Sleigh
+                                    Musical Snow Globe | Battery Powered Snow Globe, 8 Christmas Songs, Swirling
+                                    Glitter, Warm/Color Changing Lights for Xmas Tabletop, Mantel Decor</h3>
+                                <p class="rating"><span>4.4</span> <span class="stars"
+                                        aria-label="4.4 out of 5 stars">★★★★☆</span> <span>318</span></p>
+                                <p class="listing-price"><span class="symbol">$</span><span class="whole">65</span><span
+                                        class="fraction">99</span></p>
+                            </section>
+                        </section>
+                    </li>
+                    <li class="video-card">
+                        <video controls muted playsinline preload="none"
+                            poster="https://m.media-amazon.com/images/S/al-na-9d5791cf-3faf/8dbdc0bb-e198-428d-adda-a6d878b16923.mp4/r/THUMBNAIL_360P_FRAME_3_CAPTURE_2.JPG"
+                            src="https://m.media-amazon.com/images/S/al-na-9d5791cf-3faf/8dbdc0bb-e198-428d-adda-a6d878b16923.mp4/productVideoOptimized.mp4"
+                            aria-label="Sponsored product video"></video>
+                        <section class="video-card-product">
+                            <a class="video-card-image">
+                                <img src="https://m.media-amazon.com/images/I/51Q1sr4WcuL._AC_SR100,100_QL65_.jpg"
+                                    alt="">
+                            </a>
+                            <section class="video-card-details">
+                                <h3 class="card-title">Christmas Snow Globes Cardinal Gifts,Christmas Decorations
+                                    Cardinal Snow Globe, Musical Lantern Light Up 6H Time Glitter Globe Cardinal Red
+                                    Bird Memorial Gift for Women</h3>
+                                <p class="rating"><span>4.6</span> <span class="stars"
+                                        aria-label="4.6 out of 5 stars">★★★★★</span> <span>589</span></p>
+                                <p class="listing-price"><span class="symbol">$</span><span class="whole">39</span><span
+                                        class="fraction">99</span></p>
+                            </section>
+                        </section>
+                    </li>
+                    <li class="video-card">
+                        <video controls muted playsinline preload="none"
+                            poster="https://m.media-amazon.com/images/S/al-na-9d5791cf-3faf/f900d6d4-8bc6-464e-813a-dd0224a78771.mp4/r/THUMBNAIL_360P_FRAME_3_CAPTURE_2.JPG"
+                            src="https://m.media-amazon.com/images/S/al-na-9d5791cf-3faf/f900d6d4-8bc6-464e-813a-dd0224a78771.mp4/productVideoOptimized.mp4"
+                            aria-label="Sponsored product video"></video>
+                        <section class="video-card-product">
+                            <a class="video-card-image">
+                                <img src="https://m.media-amazon.com/images/I/51idFwjepBL._AC_SR100,100_QL65_.jpg"
+                                    alt="">
+                            </a>
+                            <section class="video-card-details">
+                                <h3 class="card-title">Christmas Snowman Snow Globe Decorations with Music, Lights,
+                                    8 Songs, 6H Timer, Electric Water Globe Gift, Xmas Snow Lantern Decor Display
+                                    for Home, Indoor, Tabletop (USB &amp; Battery Powered)</h3>
+                                <p class="rating"><span>4.0</span> <span class="stars"
+                                        aria-label="4.0 out of 5 stars">★★★★☆</span> <span>13</span></p>
+                                <p class="listing-price"><span class="symbol">$</span><span class="whole">27</span><span
+                                        class="fraction">99</span></p>
+                                <p class="old-price typical">List Price: <s>$34.99</s></p>
+                            </section>
+                        </section>
+                    </li>
+                </ul>
+                <button type="button" class="page-btn page-btn--next" aria-label="Next page">
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                        <polyline points="6 3 11 8 6 13" />
+                    </svg>
+                </button>
+            </section>
+        </section>
+
+        <!-- SECTION: Customer reviews -->
+        <section class="customer-reviews" aria-labelledby="reviews">
+
+            <!-- Left column: rating summary -->
+            <section class="reviews-summary">
+
+                <h2 class="reviews-title" id="reviews">Customer reviews</h2>
+
+                <section class="average-rating">
+                    <section class="average-stars">
+                        <span class="stars star-meter" style="--rating: 4.6"
+                            aria-label="4.6 out of 5 stars">★★★★★</span>
+                    </section>
+                    <section class="average-score">
+                        <span>4.6 out of 5</span>
+                    </section>
+                </section>
+
+                <p class="total-reviews">214 global ratings</p>
+
+                <ul class="rating-histogram">
+
+                    <li class="histogram-row">
+                        <span class="star-label">5 star</span>
+                        <section class="rating-bar" role="progressbar" aria-label="5 star reviews" aria-valuenow="85"
+                            aria-valuemin="0" aria-valuemax="100">
+                            <section class="rating-bar-fill" style="width: 85%"></section>
+                        </section>
+                        <span class="rating-percentage">85%</span>
+                    </li>
+
+                    <li class="histogram-row">
+                        <span class="star-label">4 star</span>
+                        <section class="rating-bar" role="progressbar" aria-label="4 star reviews" aria-valuenow="6"
+                            aria-valuemin="0" aria-valuemax="100">
+                            <section class="rating-bar-fill" style="width: 6%"></section>
+                        </section>
+                        <span class="rating-percentage">6%</span>
+                    </li>
+
+                    <li class="histogram-row">
+                        <span class="star-label">3 star</span>
+                        <section class="rating-bar" role="progressbar" aria-label="3 star reviews" aria-valuenow="3"
+                            aria-valuemin="0" aria-valuemax="100">
+                            <section class="rating-bar-fill" style="width: 3%"></section>
+                        </section>
+                        <span class="rating-percentage">3%</span>
+                    </li>
+
+                    <li class="histogram-row">
+                        <span class="star-label">2 star</span>
+                        <section class="rating-bar" role="progressbar" aria-label="2 star reviews" aria-valuenow="1"
+                            aria-valuemin="0" aria-valuemax="100">
+                            <section class="rating-bar-fill" style="width: 1%"></section>
+                        </section>
+                        <span class="rating-percentage">1%</span>
+                    </li>
+
+                    <li class="histogram-row">
+                        <span class="star-label">1 star</span>
+                        <section class="rating-bar" role="progressbar" aria-label="1 star reviews" aria-valuenow="5"
+                            aria-valuemin="0" aria-valuemax="100">
+                            <section class="rating-bar-fill" style="width: 5%"></section>
+                        </section>
+                        <span class="rating-percentage">5%</span>
+                    </li>
+
+                </ul>
+
+                <section class="rating-explanation">
+                    <details>
+                        <summary>How customer reviews and ratings work </summary>
+
+                        <section class="explanation-content">
+                            <p>
+                                Customer Reviews, including Product Star Ratings,
+                                help customers to learn more about the product
+                                and decide whether it is the right product for them.
+                            </p>
+
+                            <p>
+                                To calculate the overall star rating and percentage
+                                breakdown by star, we don’t use a simple average.
+                                Instead, our system considers things like how recent
+                                a review is and if the reviewer bought the item on Amazon.
+                                It also analyzes reviews to verify trustworthiness.
+                            </p>
+
+                            <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=G8UYX7LALQC8V9KA"
+                                target="_blank" rel="noopener">
+                                Learn more how customer reviews work on Amazon
+                            </a>
+                        </section>
+                    </details>
+                </section>
+
+            </section>
+
+            <!-- Right column: "Customers say" insights -->
+            <section class="reviews-insights">
+
+                <h3 class="insights-title">Customers say</h3>
+
+                <p class="insights-summary">
+                    Customers find the snow globe pretty and delightful, appreciating its music feature with
+                    different songs at good volume, and consider it a great Christmas gift that kids love.
+                    The reliability and power source receive mixed feedback - while some say it works as
+                    intended, others report it stops working after a couple of days and needs to be plugged in.
+                    The battery life is also mixed, with customers noting it eats through batteries quickly.
+                </p>
+
+                <p class="ai-disclaimer">
+                    <img src="https://m.media-amazon.com/images/S/sash/sfwfCa9XX12F4At.png" alt="" width="18"
+                        height="18">
+                    AI Generated from the text of customer reviews
+                </p>
+
+                <section class="aspects">
+                    <h4 class="aspects-prompt">Select to learn more</h4>
+
+                    <ul class="aspect-list">
+                        <li>
+                            <label class="aspect-chip">
+                                <input type="radio" name="aspect" id="aspect-appearance" class="aspect-radio">
+                                <img src="https://m.media-amazon.com/images/S/sash/Drs0Q4ykCo009TA.png" alt=""
+                                    width="20" height="20">
+                                <span class="aspect-name">Appearance</span>
+                                <span class="aspect-count">(50)</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="aspect-chip">
+                                <input type="radio" name="aspect" id="aspect-quality" class="aspect-radio">
+                                <img src="https://m.media-amazon.com/images/S/sash/Drs0Q4ykCo009TA.png" alt=""
+                                    width="20" height="20">
+                                <span class="aspect-name">Quality</span>
+                                <span class="aspect-count">(46)</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="aspect-chip">
+                                <input type="radio" name="aspect" id="aspect-music" class="aspect-radio">
+                                <img src="https://m.media-amazon.com/images/S/sash/Drs0Q4ykCo009TA.png" alt=""
+                                    width="20" height="20">
+                                <span class="aspect-name">Music</span>
+                                <span class="aspect-count">(14)</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="aspect-chip">
+                                <input type="radio" name="aspect" id="aspect-gift" class="aspect-radio">
+                                <img src="https://m.media-amazon.com/images/S/sash/Drs0Q4ykCo009TA.png" alt=""
+                                    width="20" height="20">
+                                <span class="aspect-name">Gift</span>
+                                <span class="aspect-count">(11)</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="aspect-chip">
+                                <input type="radio" name="aspect" id="aspect-enjoyment" class="aspect-radio">
+                                <img src="https://m.media-amazon.com/images/S/sash/Drs0Q4ykCo009TA.png" alt=""
+                                    width="20" height="20">
+                                <span class="aspect-name">Enjoyment</span>
+                                <span class="aspect-count">(7)</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="aspect-chip">
+                                <input type="radio" name="aspect" id="aspect-reliability" class="aspect-radio">
+                                <img src="https://m.media-amazon.com/images/S/sash/3QtWxPDJwNfJe8s.png" alt=""
+                                    width="20" height="20">
+                                <span class="aspect-name">Reliability</span>
+                                <span class="aspect-count">(13)</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="aspect-chip">
+                                <input type="radio" name="aspect" id="aspect-battery" class="aspect-radio">
+                                <img src="https://m.media-amazon.com/images/S/sash/3QtWxPDJwNfJe8s.png" alt=""
+                                    width="20" height="20">
+                                <span class="aspect-name">Battery life</span>
+                                <span class="aspect-count">(12)</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="aspect-chip">
+                                <input type="radio" name="aspect" id="aspect-power" class="aspect-radio">
+                                <img src="https://m.media-amazon.com/images/S/sash/3QtWxPDJwNfJe8s.png" alt=""
+                                    width="20" height="20">
+                                <span class="aspect-name">Power source</span>
+                                <span class="aspect-count">(11)</span>
+                            </label>
+                        </li>
+                    </ul>
+
+                    <section class="aspect-panels">
+                        <section class="aspect-panel" id="panel-appearance" role="region"
+                            aria-label="Appearance reviews">
+                            <p class="panel-counts">
+                                <span>50 customers mention “Appearance”</span>
+                                <span class="count-positive">46 positive</span>
+                                <span class="count-negative">4 negative</span>
+                            </p>
+                            <p class="panel-summary">Customers find the snow globe pretty, describing it as a charming
+                                display of snow and lovely scene.</p>
+                            <ul class="panel-quotes">
+                                <li>“Pretty visual, but the audio was not good.” <a href="#reviews">Read more</a></li>
+                                <li>“This is absolutely beautiful. I loved it so much I purchased several more, each
+                                    with different designs.” <a href="#reviews">Read more</a></li>
+                            </ul>
+                        </section>
+
+                        <section class="aspect-panel" id="panel-quality" role="region" aria-label="Quality reviews">
+                            <p class="panel-counts">
+                                <span>46 customers mention “Quality”</span>
+                                <span class="count-positive">42 positive</span>
+                                <span class="count-negative">4 negative</span>
+                            </p>
+                            <p class="panel-summary">Customers find the snow globe to be phenomenal and very nice, with
+                                everyone loving it.</p>
+                            <ul class="panel-quotes">
+                                <li>“Very nice, voices a little muffled, otherwise beautiful!” <a href="#reviews">Read
+                                        more</a></li>
+                                <li>“...It looks very nice and is well made” <a href="#reviews">Read more</a></li>
+                            </ul>
+                        </section>
+
+                        <section class="aspect-panel" id="panel-music" role="region" aria-label="Music reviews">
+                            <p class="panel-counts">
+                                <span>14 customers mention “Music”</span>
+                                <span class="count-positive">12 positive</span>
+                                <span class="count-negative">2 negative</span>
+                            </p>
+                            <p class="panel-summary">Customers like the snow globe’s music feature, which plays
+                                different songs at a good volume, and one customer mentions the option to turn it off.
+                            </p>
+                            <ul class="panel-quotes">
+                                <li>“It’s great and it plays different songs! Great gift.” <a href="#reviews">Read
+                                        more</a></li>
+                                <li>“I have bought 2 of these.. the music is a good volume. The light is a nice
+                                    nightlight level brightness....” <a href="#reviews">Read more</a></li>
+                            </ul>
+                        </section>
+
+                        <section class="aspect-panel" id="panel-gift" role="region" aria-label="Gift reviews">
+                            <p class="panel-counts">
+                                <span>11 customers mention “Gift”</span>
+                                <span class="count-positive">11 positive</span>
+                                <span class="count-negative">0 negative</span>
+                            </p>
+                            <p class="panel-summary">Customers find this snow globe to be a great Christmas gift, with
+                                one mentioning that the scene with Santa and his reindeer is a classic cherry Christmas
+                                theme.</p>
+                            <ul class="panel-quotes">
+                                <li>“I loved the quality, sound, and display. Super gift!...” <a href="#reviews">Read
+                                        more</a></li>
+                                <li>“It’s great and it plays different songs! Great gift.” <a href="#reviews">Read
+                                        more</a></li>
+                            </ul>
+                        </section>
+
+                        <section class="aspect-panel" id="panel-enjoyment" role="region" aria-label="Enjoyment reviews">
+                            <p class="panel-counts">
+                                <span>7 customers mention “Enjoyment”</span>
+                                <span class="count-positive">7 positive</span>
+                                <span class="count-negative">0 negative</span>
+                            </p>
+                            <p class="panel-summary">Customers find the snow globe enjoyable, with kids particularly
+                                loving it, and one customer noting it’s fun to listen to.</p>
+                            <ul class="panel-quotes">
+                                <li>“Child loved this globe with glitter and brightness” <a href="#reviews">Read
+                                        more</a></li>
+                                <li>“I’ve sent these out for gifts and everybody loves them.” <a href="#reviews">Read
+                                        more</a></li>
+                            </ul>
+                        </section>
+
+                        <section class="aspect-panel" id="panel-reliability" role="region"
+                            aria-label="Reliability reviews">
+                            <p class="panel-counts">
+                                <span>13 customers mention “Reliability”</span>
+                                <span class="count-positive">6 positive</span>
+                                <span class="count-negative">7 negative</span>
+                            </p>
+                            <p class="panel-summary">Customers report mixed experiences with the snow globe’s
+                                reliability, with some saying it works as intended while others mention it stops working
+                                after a few days or only functions when plugged in.</p>
+                            <ul class="panel-quotes">
+                                <li>“...The first one worked fine for a week, now only works plugged in (defeats the
+                                    purpose)...” <a href="#reviews">Read more</a></li>
+                                <li>“Nicely crafted, very pretty display of “snow” but light kept cutting out, even with
+                                    fresh batteries. We are returning it.” <a href="#reviews">Read more</a></li>
+                            </ul>
+                        </section>
+
+                        <section class="aspect-panel" id="panel-battery" role="region"
+                            aria-label="Battery life reviews">
+                            <p class="panel-counts">
+                                <span>12 customers mention “Battery life”</span>
+                                <span class="count-positive">5 positive</span>
+                                <span class="count-negative">7 negative</span>
+                            </p>
+                            <p class="panel-summary">Customers have mixed experiences with the snow globe’s battery
+                                life, with several reporting that it eats through batteries quickly and doesn’t work on
+                                battery power, while one customer notes it runs on batteries and another mentions it
+                                charges via USB.</p>
+                            <ul class="panel-quotes">
+                                <li>“It’s beautiful, but drains batteries after a few hours of use. Disappointed 👎” <a
+                                        href="#reviews">Read more</a></li>
+                                <li>“Runs on batteries or with removable plug in” <a href="#reviews">Read more</a></li>
+                            </ul>
+                        </section>
+
+                        <section class="aspect-panel" id="panel-power" role="region" aria-label="Power source reviews">
+                            <p class="panel-counts">
+                                <span>11 customers mention “Power source”</span>
+                                <span class="count-positive">4 positive</span>
+                                <span class="count-negative">7 negative</span>
+                            </p>
+                            <p class="panel-summary">Customers have mixed opinions about the power source of the snow
+                                globe, with one customer appreciating that it comes with a charging cord, while another
+                                expresses dissatisfaction with the cord placement.</p>
+                            <ul class="panel-quotes">
+                                <li>“Excellent! Has options for 2 power sources, option to play music, very reasonable
+                                    and just as advertised.” <a href="#reviews">Read more</a></li>
+                                <li>“...plug in part receptacle is on the side - not in the back of the lantern where it
+                                    can be hidden....” <a href="#reviews">Read more</a></li>
+                            </ul>
+                        </section>
+
+                    </section>
+                </section>
+
+                <p class="signin-prompt">
+                    <a href="https://www.amazon.com/ap/signin" target="_blank" rel="noopener">Sign in</a> to see
+                    customer reviews.
+                </p>
+
+            </section>
+
+        </section>
+
+        <!-- SECTION: Customers who viewed + Similar brands (reuses .more-products-sec) -->
+        <section class="more-products-sec" aria-label="More products">
+
+            <section class="also-viewed" aria-labelledby="viewed-title">
+                <section class="related-header">
+                    <h2 id="viewed-title" class="section-heading">Customers who viewed this item also viewed</h2>
+                    <span class="page-count">Page 1 of 5</span>
+                </section>
+
+                <section class="paged-row">
+                    <button type="button" class="page-btn page-btn--prev" aria-label="Previous page">
+                        <svg viewBox="0 0 16 16" aria-hidden="true">
+                            <polyline points="10 3 5 8 10 13" />
+                        </svg>
+                    </button>
+                    <ul class="card-list">
+                        <li class="card">
+                            <a>
+                                <img src="https://images-na.ssl-images-amazon.com/images/I/719BXiGAXPL._AC_UL330_SR330,330_.jpg"
+                                    alt="Bdor polar bear musical snow globe">
+                                <h3 class="card-title">Bdor Christmas Snow Globe, Polar Bear Electroplated Base Musical
+                                    Snow Globe | Battery Powered Snow Globe, 8 Christmas Songs, Swirling Glitter,
+                                    Warm/Color Changing Lights for Xmas Tabletop, Mantel Decor</h3>
+                            </a>
+                            <p class="rating"><span class="stars" aria-label="4.4 out of 5 stars">★★★★☆</span>
+                                <span>318</span>
+                            </p>
+                            <p class="listing-price"><span class="symbol">$</span><span class="whole">35</span><span
+                                    class="fraction">99</span></p>
+                            <p class="delivery">Get it as soon as <strong>Friday, Dec 18</strong></p>
+                            <p class="shipping">$8.07 shipping</p>
+                        </li>
+                        <li class="card">
+                            <a>
+                                <img src="https://images-na.ssl-images-amazon.com/images/I/71EWMmBFBbL._AC_UL330_SR330,330_.jpg"
+                                    alt="MUMTOP polar bear snow globe">
+                                <h3 class="card-title">MUMTOP Polar Bear Christmas Snow Globe Music Box with Color
+                                    Changing Lights | Automatic Snowfall Globe With 8 Songs, Color-Changing Lights, Warm
+                                    Light Mode, Polar Bear Scene And 3 AAA Power</h3>
+                            </a>
+                            <p class="rating"><span class="stars" aria-label="4.3 out of 5 stars">★★★★☆</span>
+                                <span>97</span>
+                            </p>
+                            <p class="listing-price"><span class="discount">-17%</span> <span
+                                    class="symbol">$</span><span class="whole">29</span><span class="fraction">99</span>
+                            </p>
+                            <p class="old-price typical">Typical: <s>$35.99</s></p>
+                            <p class="delivery">Get it as soon as <strong>Thursday, Dec 17</strong></p>
+                            <p class="shipping">$8.40 shipping</p>
+                        </li>
+                        <li class="card">
+                            <a>
+                                <img src="https://images-na.ssl-images-amazon.com/images/I/81xmXTcGo0L._AC_UL330_SR330,330_.jpg"
+                                    alt="Lighted polar bear snow globe">
+                                <h3 class="card-title">Lighted Polar Bear Snow Globe, Christmas Decor with 6H Timer,
+                                    USB-C Powered | Polar bear family with 2 cubs; warm glow; 3 snowy trees; silver
+                                    snowflake topper; 6H timer; USB-C or 3 AA power; mantel decor</h3>
+                            </a>
+                            <p class="rating"><span class="stars" aria-label="4.4 out of 5 stars">★★★★☆</span>
+                                <span>61</span>
+                            </p>
+                            <p class="listing-price"><span class="discount">-10%</span> <span
+                                    class="symbol">$</span><span class="whole">28</span><span class="fraction">07</span>
+                            </p>
+                            <p class="badge badge-deal">Limited time deal</p>
+                            <p class="old-price typical">Typical: <s>$31.19</s></p>
+                            <p class="delivery">Get it as soon as <strong>Friday, Dec 11</strong></p>
+                            <p class="shipping">$8.29 shipping</p>
+                            <p class="claimed">2% Claimed</p>
+                        </li>
+                        <li class="card">
+                            <a>
+                                <img src="https://images-na.ssl-images-amazon.com/images/I/71YbGzHaV0L._AC_UL330_SR330,330_.jpg"
+                                    alt="Reed &amp; Barton polar bear musical snow globe">
+                                <h3 class="card-title">Reed &amp; Barton Christmas Polar Bear Musical Snow Globe | resin
+                                    and glass with silver-plated bears | wind-up musical base plays jingle bells |
+                                    christmas collectible gift</h3>
+                            </a>
+                            <p class="rating"><span class="stars" aria-label="4.5 out of 5 stars">★★★★☆</span>
+                                <span>760</span>
+                            </p>
+                            <p class="listing-price"><span class="symbol">$</span><span class="whole">44</span><span
+                                    class="fraction">10</span></p>
+                            <p class="shipping">$8.22 shipping</p>
+                        </li>
+                        <li class="card">
+                            <a>
+                                <img src="https://images-na.ssl-images-amazon.com/images/I/71ivuErOoeL._AC_UL330_SR330,330_.jpg"
+                                    alt="MUMTOP cardinals snow globe">
+                                <h3 class="card-title">MUMTOP Christmas Snow Globes, Snow Globe with Music Box Cardinals
+                                    Water Globe Winter for Home Chapel Holiday Christmas Decorations and Gifts</h3>
+                            </a>
+                            <p class="rating"><span class="stars" aria-label="4.4 out of 5 stars">★★★★☆</span>
+                                <span>159</span>
+                            </p>
+                            <p class="badge badge-choice">Amazon’s Choice</p>
+                            <p class="listing-price"><span class="symbol">$</span><span class="whole">28</span><span
+                                    class="fraction">99</span></p>
+                            <p class="delivery">Get it as soon as <strong>Thursday, Dec 17</strong></p>
+                            <p class="shipping">$8.09 shipping</p>
+                        </li>
+                        <li class="card">
+                            <a>
+                                <img src="https://images-na.ssl-images-amazon.com/images/I/716OA1LuTmL._AC_UL330_SR330,330_.jpg"
+                                    alt="Christmas deer snow globe lantern">
+                                <h3 class="card-title">Christmas Deer Snow Globe, Musical Snow Globe Lantern with
+                                    Swirling Glitter, Christmas Tree Reindeer Squirrels Owls USB &amp; Battery Operated
+                                    Light-Up Christmas Decorations Indoor for Home</h3>
+                            </a>
+                            <p class="rating"><span class="stars" aria-label="4.6 out of 5 stars">★★★★★</span>
+                                <span>1,387</span>
+                            </p>
+                            <p class="offers">2 offers from <span class="listing-price"><span
+                                        class="symbol">$</span><span class="whole">26</span><span
+                                        class="fraction">95</span></span></p>
+                        </li>
+                    </ul>
+                    <button type="button" class="page-btn page-btn--next" aria-label="Next page">
+                        <svg viewBox="0 0 16 16" aria-hidden="true">
+                            <polyline points="6 3 11 8 6 13" />
+                        </svg>
+                    </button>
+                </section>
+            </section>
 
 
 
+        </section>
     </main>
 
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <a class="back-to-top" href="#">Back to top</a>
 
+        <section class="footer-card">
+            <ul class="footer-links">
+                <li><a href="https://www.amazon.com/hz/contact-us/foresight/hubgateway" target="_blank"
+                        rel="noopener">Customer Service</a></li>
+                <li><a href="https://www.aboutamazon.com/" target="_blank" rel="noopener">About Amazon</a></li>
+                <li><a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=508088" target="_blank"
+                        rel="noopener">Conditions of Use</a></li>
+                <li><a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ"
+                        target="_blank" rel="noopener">Privacy Notice</a></li>
+                <li><a href="https://www.amazon.com/gp/help/customer/display.html?ie=UTF8&amp;nodeId=TnACMrGVghHocjL8KB"
+                        target="_blank" rel="noopener">Consumer Health Data Privacy Disclosure</a></li>
+                <li><a href="https://www.amazon.com/privacyprefs" target="_blank" rel="noopener">Your Ads Privacy
+                        Choices</a></li>
+            </ul>
+            <p class="footer-copyright">© 1996-2026, Amazon.com, Inc. or its affiliates</p>
+        </section>
+    </footer>
 
     <script>
-        const cards = document.querySelector(".brand-cards");
-        const nextBtn = document.querySelector(".brand-carousel-btn.next");
-        const prevBtn = document.querySelector(".brand-carousel-btn.prev");
 
-        nextBtn.addEventListener("click", () => {
-            cards.scrollBy({
-                left: 392,
-                behavior: "smooth"
-            });
+        document.querySelectorAll(".paged-row, .brand-carousel").forEach((carousel) => {
+            const cards = carousel.querySelector(".card-list, .brand-cards");
+            const nextBtn = carousel.querySelector(".page-btn--next, .brand-carousel-btn.next");
+            const prevBtn = carousel.querySelector(".page-btn--prev, .brand-carousel-btn.prev");
+
+            if (!cards) return;
+
+            const scrollCards = (direction) => {
+                cards.scrollBy({
+                    left: direction * cards.clientWidth * 0.85,
+                    behavior: "smooth"
+                });
+            };
+
+            if (nextBtn) nextBtn.addEventListener("click", () => scrollCards(1));
+            if (prevBtn) prevBtn.addEventListener("click", () => scrollCards(-1));
         });
 
-        prevBtn.addEventListener("click", () => {
-            cards.scrollBy({
-                left: -392,
-                behavior: "smooth"
-            });
-        });
+        (function () {
+            var wrapper = document.querySelector('.main-product_wrapper');
+            var img = wrapper && wrapper.querySelector('img');
+            var lens = document.getElementById('magnifierLens');
+            var pane = document.getElementById('magnifierPane');
+
+            if (!img || !lens || !pane) return;
+            if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
+
+            var MAX_ZOOM = 3;
+            var PANE_W = 460;
+            var PANE_H = 280;
+
+            var lensW, lensH, zoom;
+
+            function setup() {
+                var w = img.clientWidth;
+                var h = img.clientHeight;
+
+                zoom = Math.max(1, Math.min(MAX_ZOOM, (img.naturalWidth || w * MAX_ZOOM) / w));
+
+                lensW = Math.min(PANE_W / zoom, w);
+                lensH = Math.min(PANE_H / zoom, h);
+
+                lens.style.width = lensW + 'px';
+                lens.style.height = lensH + 'px';
+
+                pane.style.width = lensW * zoom + 'px';
+                pane.style.height = lensH * zoom + 'px';
+                pane.style.top = wrapper.offsetTop + 'px';
+                pane.style.marginLeft = '10px';
+                pane.style.backgroundImage = 'url("' + (img.currentSrc || img.src) + '")';
+                pane.style.backgroundSize = w * zoom + 'px ' + h * zoom + 'px';
+            }
+
+            function move(e) {
+                var rect = img.getBoundingClientRect();
+
+                var x = Math.min(Math.max(e.clientX - rect.left - lensW / 2, 0), rect.width - lensW);
+                var y = Math.min(Math.max(e.clientY - rect.top - lensH / 2, 0), rect.height - lensH);
+
+                lens.style.left = img.offsetLeft + x + 'px';
+                lens.style.top = img.offsetTop + y + 'px';
+                pane.style.backgroundPosition = -x * zoom + 'px ' + -y * zoom + 'px';
+            }
+
+            function show(e) {
+                setup();
+                lens.classList.add('is-active');
+                pane.classList.add('is-active');
+                move(e);
+            }
+
+            function hide() {
+                lens.classList.remove('is-active');
+                pane.classList.remove('is-active');
+            }
+
+            img.addEventListener('mouseenter', show);
+            img.addEventListener('mousemove', move);
+            img.addEventListener('mouseleave', hide);
+            window.addEventListener('scroll', hide, { passive: true });
+        })();
     </script>
 </body>
 

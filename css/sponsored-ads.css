@@ -10,10 +10,12 @@
     display: flex;
     align-items: center;
 
-    width: 280px;
-    height: 134px;
+    width: 100%;
+    min-width: fit-content;
+   
+    min-height: fit-content;
     box-sizing: border-box;
-    flex: 0 0 280px;
+    flex: 0 0 auto;
 
     gap: 12px;
     padding: 12px;

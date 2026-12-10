@@ -138,8 +138,16 @@
 
 @media (max-width: 420px) {
     .in-stock,
-    .seller,
-    .note {
-        font-size: 10px;
+    .seller {
+        font-size: 12px;
+    }
+    .note{
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 13px;
+    }
+    .info-icon{
+        width: 15px;
     }
 }

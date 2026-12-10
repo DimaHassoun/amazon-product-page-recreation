@@ -43,7 +43,7 @@
     bottom: 10px;
     z-index: 1000;
     box-sizing: border-box;
-    border: 1px solid #d5d9d9;
+    border: 1px solid var(--color-border);
     background-color: #fff;
     background-repeat: no-repeat;
     box-shadow: 0 2px 8px rgba(15, 17, 17, 0.25);
@@ -57,14 +57,11 @@
     }
 }
 
-@media (max-width: 600px) {
-    #magnifierPane {
-        --magnifier-pane-width: 360px;
-        --magnifier-pane-height: 240px;
+@media (max-width: 700px) {
+    #magnifierLens,
+    #magnifierPane,
+    #magnifierLens.is-active,
+    #magnifierPane.is-active {
+        display: none !important;
     }
-}
-
-#magnifierLens.is-active,
-#magnifierPane.is-active {
-    display: block;
 }

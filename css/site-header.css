@@ -5,6 +5,9 @@
 ============================== */
 
 :root {
+    --nav-text: var(--color-white);
+    --nav-muted-text: var(--color-border-light);
+    --nav-outline: var(--color-white);
     --nav-desktop-header-tbg: linear-gradient(92.41deg, #003d32, #04734b);
     --nav-desktop-header-bbg: #085749;
 
@@ -15,10 +18,10 @@
     --nav-search-scope: #e6e6e6;
     --nav-search-scope-hover: #d4d4d4;
 
-    --nav-x-shop-links: #fff;
-    --nav-x-shop-links-active: #ccc;
+    --nav-x-shop-links: var(--color-white);
+    --nav-x-shop-links-active: var(--color-gray-border);
 
-    --nav-cart-count: #fff;
+    --nav-cart-count: var(--color-white);
 }
 
 .main-header {
@@ -56,6 +59,10 @@
 
 .nav-left {
     gap: 18px;
+}
+
+.mobile-menu-button {
+    display: none;
 }
 
 .nav-actions {
@@ -97,7 +104,7 @@
 .location {
     display: flex;
     flex-direction: column;
-    align-items: self-end;
+    align-items: flex-end;
     padding: 6px;
     font-size: 12px;
 }
@@ -105,7 +112,7 @@
 .location-label,
 .nav-link span {
     font-size: 12px;
-    color: #ddd;
+    color: var(--nav-muted-text);
 }
 
 .location-value,
@@ -205,6 +212,10 @@
     white-space: nowrap;
 }
 
+.account-icon {
+    display: none;
+}
+
 .language-link {
     flex-direction: row;
     align-items: center;
@@ -241,7 +252,6 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
     height: 36px;
     color: #ffffff;
     /* White icon & number */
@@ -344,4 +354,168 @@
     color: var(--nav-x-shop-links-active);
     outline: 1px solid white;
     border-radius: 2px;
+}
+
+@media (max-width: 700px) {
+    .main-header {
+        min-width: 0;
+    }
+
+    .navbar {
+        display: grid;
+        /* new grid */
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "left actions"
+            "search search";
+        align-items: center;
+        gap: 6px 8px;
+
+        min-width: 0;
+        max-height: none;
+        height: 108px;
+        padding: 8px 10px;
+    }
+
+    .nav-left {
+        grid-area: left;
+        min-width: 0;
+        gap: 4px;
+    }
+
+    /*settigs*/
+    .mobile-menu-button {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .mobile-menu-button span {
+        display: block;
+        width: 20px;
+        height: 2px;
+        border-radius: 2px;
+        background: #fff;
+    }
+
+    .nav-actions {
+        grid-area: actions;
+        justify-content: flex-end;
+        gap: 2px;
+    }
+
+    .search-form {
+        grid-area: search;
+        width: 100%;
+        min-width: 0;
+        height: 38px;
+    }
+
+    .language-link,
+    .nav-actions .nav-link:not(.account-link),
+    .category-nav {
+        display: none;
+    }
+
+    .nav-left .location {
+        display: none;
+    }
+
+    .account-link span {
+        display: none;
+    }
+
+    .account-link strong {
+        display: none;
+    }
+
+    /*profile icon*/
+    .account-icon {
+        display: block;
+        width: 25px;
+        height: 25px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .logo {
+        padding: 2px;
+        font-size: 19px;
+    }
+
+    .logo-arrow {
+        height: 10px;
+    }
+
+    .cart-link {
+        padding: 2px;
+    }
+
+    .cart-count {
+        right: 28px;
+        left: 13px;
+        font-size: 12px;
+    }
+
+    .search-form select {
+        flex-basis: 64px;
+        width: 64px;
+    }
+
+    .search-form input {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .search-form button {
+        flex-basis: 44px;
+        width: 44px;
+    }
+}
+
+@media (max-width: 420px) {
+    .navbar {
+        height: 102px;
+        gap: 4px 6px;
+    }
+
+    .search-form {
+        height: 34px;
+    }
+
+    .search-form input {
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+
+    .search-form button {
+        flex-basis: 38px;
+        width: 38px;
+    }
+
+    .search-form select {
+        flex-basis: 58px;
+        width: 58px;
+        font-size: 10px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .account-icon {
+        width: 22px;
+        height: 22px;
+    }
+
+    .cart-text{
+        display: none;
+    }
 }

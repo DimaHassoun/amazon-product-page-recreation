@@ -7,14 +7,14 @@
     min-width: 1000px;
     margin-top: 30px;
     margin-bottom: 30px;
-    color: #0f1111;
+    color: var(--color-text);
     text-align: center;
 }
 
 .back-to-top {
     display: block;
     padding: 15px 0;
-    background:#E2AC7D;
+    background: var(--color-footer-peach);
     color: black;
     font-size: 13px;
 }
@@ -25,7 +25,7 @@
 
 .footer-card {
     padding: 28px 20px 24px;
-    background: #edbb81;
+    background: var(--color-footer-card);
 }
 
 .footer-links {
@@ -47,4 +47,10 @@
 
 .footer-copyright {
     font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    .site-footer {
+        min-width: 0;
+    }
 }

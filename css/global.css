@@ -5,6 +5,35 @@
    Load this file FIRST (and before the Material Icons
    stylesheet link, which must stay last).
 ============================== */
+:root {
+    --color-text: #0f1111;
+    --color-muted: #565959;
+    --color-link: #007185;
+    --color-link-hover: #c45500;
+    --color-border: #d5d9d9;
+    --color-border-light: #ddd;
+    --color-border-hover: #888;
+    --color-white: #fff;
+    --color-soft: #f7fafa;
+    --color-gray: #eee;
+    --color-gray-border: #ccc;
+    --color-gray-hover: #f0f2f2;
+    --color-feedback: #555;
+    --color-border-button: #adb1b8;
+    --color-star: #de7921;
+    --color-stock: #007600;
+    --color-sale: #cc0c39;
+    --color-yellow: #ffd814;
+    --color-yellow-hover: #f7ca00;
+    --color-orange: #ffa41c;
+    --color-orange-hover: #fa8900;
+    --color-badge-choice: #161d26;
+    --color-footer-peach: #E2AC7D;
+    --color-footer-card: #edbb81;
+    --color-info-blue: #1557a8;
+    --color-ad-blue: #1689a8;
+    --color-full-view: #35699d;
+}
 
 /* ---- Reset & base ---- */
 * {
@@ -19,6 +48,40 @@ body {
     overflow-x: auto;
 }
 
+/* ---- Section headings (listing sections) ---- */
+.section-heading {
+    margin-bottom: 12px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    body {
+        min-width: 0;
+        overflow-x: hidden;
+        font-size: 12px;
+    }
+
+    .section-heading {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    body {
+        font-size: 11px;
+    }
+
+    .section-heading {
+        font-size: 15px;
+    }
+
+    .listing-price .whole,
+    .price-whole {
+        font-size: 17px;
+    }
+}
+
 a {
     text-decoration: none;
     color: inherit;
@@ -28,20 +91,13 @@ a {
    Material Icons' own stylesheet is linked after this file and
    sets font-size: 24px, which is what the page currently shows. */
 .material-icons {
-    color: white;
+    color: var(--color-white);
     font-size: 26px;
-}
-
-/* ---- Section headings (listing sections + product description) ---- */
-.section-heading {
-    margin-bottom: 12px;
-    font-size: 20px;
-    font-weight: 700;
 }
 
 /* ---- Star ratings (one definition for every section) ---- */
 .stars {
-    color: #de7921;
+    color: var(--color-star);
     font-size: 15px;
     letter-spacing: -1px;
 }
@@ -66,10 +122,10 @@ a {
     margin: 6px 6px 6px 6px;
     font-size: 12px;
     font-weight: 400;
-    color: #565959;
+    color: var(--color-muted);
     display: inline;
 }
-
+/*! icon*/
 .ad-info-icon {
     display: inline-block;
     width: 14px;
@@ -84,7 +140,7 @@ a {
 .price {
     display: flex;
     align-items: flex-start;
-    color: #0f1111;
+    color: var(--color-text);
 }
 
 .price-symbol {
@@ -106,7 +162,7 @@ a {
 .price-shipping,
 .buy-shipping {
     font-size: 14px;
-    color: #565959;
+    color: var(--color-muted);
     margin-top: 4px;
 }
 
@@ -119,7 +175,7 @@ a {
 
 .listing-price .symbol {
     margin-top: 3px;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .listing-price .whole {
@@ -128,14 +184,14 @@ a {
 
 .listing-price .fraction {
     margin-top: 3px;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 /* ---- Price / stock / delivery helpers shared by several sections ---- */
 .old-price {
     margin: 3px 0 0;
-    color: #565959;
-    font-size: 11px;
+    color: var(--color-muted);
+    font-size: 12px;
     text-decoration: line-through;
 }
 
@@ -151,75 +207,6 @@ a {
 
 .in-stock {
     margin: 10px 0;
-    color: #007600;
+    color: var(--color-stock);
     font-size: 12px;
-}
-
-/* ==============================
-   PAGE NAVIGATION BUTTONS
-   Previous / next controls for horizontally scrollable card lists.
-   Used by: Products related to this item, Deals on related products,
-   Similar items in new arrivals.
-   Size/position follow the reference: button top = 40% of the row.
-   Tweak the three variables to match DevTools exactly.
-============================== */
-.paged-row {
-    --page-btn-width: 35px;
-    --page-btn-height: 40px;
-    --page-btn-top: 40%;
-
-    position: relative;
-}
-
-.page-btn {
-    position: absolute;
-    top: var(--page-btn-top);
-    z-index: 2;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: var(--page-btn-width);
-    height: var(--page-btn-height);
-    padding: 0;
-
-    border: 1px solid #d5d9d9;
-    border-radius: 10px;
-    background: #fff;
-    box-shadow: 0 2px 5px rgba(15, 17, 17, 0.15);
-    cursor: pointer;
-}
-
-.page-btn:hover {
-    background: #f7fafa;
-    border-color: #888;
-}
-
-.page-btn svg {
-    width: 16px;
-    height: 16px;
-    fill: none;
-    stroke: #0f1111;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.page-btn--prev {
-    left: 0;
-}
-
-.page-btn--next {
-    right: 0;
-}
-/*-------------------------info-icon-----------*/
-.info-icon {
-  width: 24px;
-  height: 24px;
-  fill: #1557a8;
-  stroke: white;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }

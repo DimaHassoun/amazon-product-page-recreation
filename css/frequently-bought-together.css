@@ -33,7 +33,7 @@
     left: -30px;
     top: 80px;
     font-size: 28px;
-    color: #565959;
+    color: var(--color-muted);
 }
 
 .fbt-item input {
@@ -52,7 +52,7 @@
 
 .seller {
     font-size: 12px;
-    color: #565959;
+    color: var(--color-muted);
 }
 
 .fbt-summary {
@@ -71,18 +71,75 @@
     padding: 9px;
     border: none;
     border-radius: 100px;
-    background: #ffd814;
+    background: var(--color-yellow);
     font-size: 14px;
     cursor: pointer;
 }
 
 .fbt-button:hover {
-    background: #f7ca00;
+    background: var(--color-yellow-hover);
 }
 
 .note {
     display: flex;
     margin-top: 20px;
     font-size: 12px;
-    color: #565959;
+    color: var(--color-muted);
+}
+
+.info-icon {
+    width: 24px;
+    height: 24px;
+    fill: var(--color-info-blue);
+    stroke: white;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (max-width: 700px) {
+    .fbt-body {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .fbt-items {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .fbt-item {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .fbt-item+.fbt-item::before {
+        content: none;
+    }
+
+    .fbt-item img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    .fbt-summary,
+    .fbt-button {
+        width: 100%;
+    }
+
+    .fbt-summary {
+        box-sizing: border-box;
+        padding: 16px 10px;
+    }
+}
+
+@media (max-width: 420px) {
+    .in-stock,
+    .seller,
+    .note {
+        font-size: 10px;
+    }
 }

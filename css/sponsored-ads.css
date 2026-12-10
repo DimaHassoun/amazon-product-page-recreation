@@ -18,12 +18,12 @@
     gap: 12px;
     padding: 12px;
 
-    border: 1px solid #d5d9d9;
+    border: 1px solid var(--color-border);
     border-radius: 8px;
-    background: linear-gradient(to bottom, #fff, #f0f2f2);
+    background: linear-gradient(to bottom, var(--color-white), var(--color-gray-hover));
 
     text-decoration: none;
-    color: #0f1111;
+    color: var(--color-text);
 }
 
 .ad-inline-image {
@@ -87,7 +87,7 @@
 
 .ad-inline-price .prime {
     font-size: 12px;
-    color: #1689a8;
+    color: var(--color-ad-blue);
     margin-left: 6px;
 }
 
@@ -99,10 +99,10 @@
 
     gap: 12px;
     padding: 12px;
-    border: 1px solid #d5d9d9;
+    border: 1px solid var(--color-border);
     border-radius: 8px;
     text-decoration: none;
-    color: #0f1111;
+    color: var(--color-text);
 }
 
 .ad-sidebar-image img {
@@ -141,7 +141,7 @@
 }
 
 .ad-sidebar-price .currency {
-    font-size: 11px;
+    font-size: 12px;
     margin-top: 4px;
     margin-right: 3px;
 }
@@ -156,7 +156,7 @@
 }
 
 .ad-sidebar-price .prime {
-    color: #1686a8;
+    color: var(--color-ad-blue);
     font-size: 12px;
     font-weight: bold;
     margin-left: 4px;
@@ -169,6 +169,21 @@
     justify-content: flex-end;
     gap: 3px;
     padding: 2px;
-    font-size: 11px;
-    color: #555;
+    font-size: 12px;
+    color: var(--color-feedback);
+}
+
+@media (max-width: 700px) {
+    .ad-inline-link {
+        width: 100%;
+        flex-basis: auto;
+    }
+
+    .ad-sidebar-link {
+        width: 100%;
+    }
+
+    .ad-sidebar-image {
+        max-width: 180px;
+    }
 }

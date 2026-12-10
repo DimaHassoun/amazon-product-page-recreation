@@ -1,10 +1,8 @@
 /* ==============================
    MORE PRODUCTS (below the product wrapper)
-   Wrapper + the three card-list sections:
-     Products related to this item, Deals on related products,
-     Similar items in new arrivals.
+   Wrapper + the remaining card-list sections.
    Frequently bought together: frequently-bought-together.css
-   Card prices, delivery, old price, stars: global.css
+   Shared card prices, delivery, and prices: global.css
 ============================== */
 .more-products-sec {
     display: flex;
@@ -12,28 +10,28 @@
     gap: 32px;
 
     margin: 24px 20px;
-    color: #0f1111;
+    color: var(--color-text);
 }
 
 .more-products-sec>section {
     padding-top: 16px;
-    border-top: 1px solid #ddd;
+    border-top: 1px solid var(--color-border-light);
 }
 
 .more-products-sec a {
-    color: #007185;
+    color: var(--color-link);
     text-decoration: none;
 }
 
 .more-products-sec a:hover {
-    color: #c45500;
+    color: var(--color-link-hover);
     text-decoration: underline;
 }
 
 /* ==============================
    CARD LIST
    Cards sit in one row; paging is done with the
-   .page-btn buttons (see global.css).
+   .page-btn buttons defined in this file.
 ============================== */
 .related-header {
     display: flex;
@@ -41,7 +39,7 @@
 }
 
 .page-count {
-    display: rele;
+    display: block;
     font-size: 14px;
 }
 
@@ -53,16 +51,14 @@
     margin: 0px 40px 0px 40px;
     list-style: none;
     overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
 }
 
 @media (max-width: 900px) {
     .card-list {
         justify-content: flex-start;
     }
-}
-
-.similar-brands .card-list{
-       justify-content: flex-start;
 }
 
 .card {
@@ -72,6 +68,7 @@
 
     flex: 0 0 165px;
     font-size: 13px;
+    scroll-snap-align: start;
 }
 
 .card img {
@@ -97,24 +94,19 @@
 /* Ratings (stars: global.css) */
 .rating {
     font-size: 12px;
-    color: #007185;
+    color: var(--color-link);
 }
 
 /* Price extras */
 .discount {
     margin-right: 3px;
     font-size: 13px;
-    color: #cc0c39;
+    color: var(--color-sale);
     align-self: center;
 }
 
-.shipping {
-    font-size: 12px;
-    color: #565959;
-}
-
 .coupon {
-    font-size: 11px;
+    font-size: 12px;
 }
 
 /* Badges */
@@ -123,43 +115,116 @@
     padding: 2px 6px;
     border-radius: 3px;
     font-size: 12px;
-    color: white;
-}
-
-.badge-seller {
-    background: #d14900;
+    color: var(--color-white);
 }
 
 .badge-choice {
-    background: #161d26;
+    background: var(--color-badge-choice);
 }
 
-.badge-deal {
-    background: #cc0c39;
-}
-/* ---- Extras used by "Customers who viewed this item also viewed" ---- */
-
-/* Only the price is struck through, not the "Typical:" label */
-.old-price.typical {
-    text-decoration: none;
+/* PAGE NAVIGATION */
+.paged-row {
+    --page-btn-width: 35px;
+    --page-btn-height: 40px;
+    --page-btn-top: 40%;
+    position: relative;
 }
 
-.offers {
-    font-size: 13px;
+.page-btn {
+    position: absolute;
+    top: var(--page-btn-top);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--page-btn-width);
+    height: var(--page-btn-height);
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-white);
+    box-shadow: 0 2px 5px rgba(15, 17, 17, 0.15);
+    cursor: pointer;
 }
 
-.offers .listing-price {
-    display: inline-flex;
+.page-btn:hover {
+    background: var(--color-soft);
+    border-color: var(--color-border-hover);
 }
 
-.claimed {
-    font-size: 11px;
-    color: #565959;
+.page-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: var(--color-text);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-.related-second {
-    margin: 44px 20px 20px;
-    padding-top: 20px;
-    border-top: 2px solid #ddd;
-    
+.page-btn--prev {
+    left: 0;
 }
+
+.page-btn--next {
+    right: 0;
+}
+
+@media (max-width: 700px) {
+    .more-products-sec {
+        gap: 20px;
+        margin: 16px 10px;
+    }
+
+    .related-header {
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .related-header h2 {
+        font-size: 15px;
+    }
+
+    .related-header .page-count {
+        display: none;
+    }
+/* 2 columns grid */
+    .card-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 0;
+        overflow-x: visible;
+    }
+
+    .card {
+        flex: none;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .card img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    .page-btn {
+        display: none;
+    }
+}
+
+@media (max-width: 420px) {
+    .related-header h2 {
+        font-size: 14px;
+    }
+
+    .delivery,
+    .old-price,
+    .card-title,
+    .coupon,
+    .rating {
+        font-size: 10px;
+    }
+}
+

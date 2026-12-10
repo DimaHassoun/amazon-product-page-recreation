@@ -5,12 +5,11 @@
 .breadcrumbs {
     margin-top: 20px;
     padding: 12px 20px;
-    background-color: white;
+    background-color: var(--color-white);
 }
 
 .breadcrumbs ul {
     display: flex;
-    align-items: center;
     flex-wrap: wrap;
     gap: 8px;
 
@@ -18,16 +17,28 @@
 }
 
 .breadcrumbs li {
-    color: #565959;
+    color: var(--color-muted);
     font-size: 12px;
 }
 
-.breadcrumbs a {
-    color: #565959;
-    text-decoration: none;
+.breadcrumbs a:hover {
+    color: var(--color-link-hover);
+    text-decoration: underline;
 }
 
-.breadcrumbs a:hover {
-    color: #c45500;
-    text-decoration: underline;
+@media (max-width: 700px) {
+    .breadcrumbs {
+        margin-top: 102px;
+        padding: 10px;
+    }
+
+    .breadcrumbs ul {
+        flex-wrap: wrap;
+        overflow-x: auto;
+        gap: 6px;
+    }
+
+    .breadcrumbs li {
+        font-size: 10px;
+    }
 }

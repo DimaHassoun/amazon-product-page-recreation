@@ -33,6 +33,8 @@
     --color-info-blue: #1557a8;
     --color-ad-blue: #1689a8;
     --color-full-view: #35699d;
+    --color-magnifier-grid-zone:rgba(105, 149, 192, 0.35);
+    --color-magnifier-grid-zone-border: #6995C0;
 }
 
 /* ---- Reset & base ---- */

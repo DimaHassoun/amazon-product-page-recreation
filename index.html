@@ -18,7 +18,6 @@
     <link rel="stylesheet" href="css/related-products.css">
     <link rel="stylesheet" href="css/frequently-bought-together.css">
     <link rel="stylesheet" href="css/footer.css">
-    <link rel="stylesheet" href="css/magnifier.css">
     <!-- Keep last: its .material-icons rule sets the icon size used by the page -->
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 </head>
@@ -171,7 +170,14 @@
                     <section class="main-product_wrapper">
                         <img src="https://m.media-amazon.com/images/I/81fBlpNpeeL._AC_SL1500_.jpg"
                             alt="DenicMic Polar Bear Snow Globe">
-                        <section id="magnifierLens"></section>
+                        <!-- invisible 3×3 grid over the image -->
+                        <section class="zones" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                            <span></span><span></span><span></span>
+                            <span></span><span></span><span></span>
+                        </section>
+                        <!-- separate zoom box -->
+                        <section class="zoom-pane" aria-hidden="true"></section>
                     </section>
                 </section>
                 <span class="full-view">Click to see full view</span>
@@ -196,10 +202,9 @@
                         <span>3+</span>
                     </button>
                 </section>
-                <!--Magnifier-->
-                <section id="magnifierPane" aria-hidden="true"></section>
+
             </section>
-            
+
             <!-- COLUMN 2-->
             <section class="product-details">
                 <!-- COLUMN 2, ROW 1: title / rating -->
@@ -355,10 +360,9 @@
 
                     <hr>
 
-                   
+
                     <!-- SPONSORED PRODUCT -->
-                    <a class="ad-inline-link" target="_blank"
-                        rel="noopener">
+                    <a class="ad-inline-link" target="_blank" rel="noopener">
 
                         <section class="ad-inline-image">
                             <img src="https://m.media-amazon.com/images/I/41TfDK5tYSL._AC_SR110,110_.jpg"
@@ -391,7 +395,7 @@
                         <span>Sponsored</span>
                         <span class="ad-info-icon" aria-hidden="true"></span>
                     </section>
-                   
+
 
                 </section>
             </section>
@@ -474,8 +478,7 @@
                         products from Amazon.ca
                     </p>
 
-                    <a target="_blank" rel="noopener"
-                        class="amazon-ca-button">
+                    <a target="_blank" rel="noopener" class="amazon-ca-button">
                         View on Amazon.ca
                     </a>
 
@@ -709,91 +712,24 @@
 
         </section>
 
-    <!-- FOOTER -->
-    <footer class="site-footer">
-        <a class="back-to-top">Back to top</a>
+        <!-- FOOTER -->
+        <footer class="site-footer">
+            <a class="back-to-top">Back to top</a>
 
-        <section class="footer-card">
-            <ul class="footer-links">
-                <li><a>Customer Service</a></li>
-                <li><a>About Amazon</a></li>
-                <li><a>Conditions of Use</a></li>
-                <li><a>Privacy Notice</a></li>
-                <li><a>Consumer Health Data Privacy Disclosure</a></li>
-                <li><a>Your Ads Privacy Choices</a></li>
-            </ul>
-            <p class="footer-copyright">© 1996-2026, Amazon.com, Inc. or its affiliates</p>
-        </section>
-    </footer>
+            <section class="footer-card">
+                <ul class="footer-links">
+                    <li><a>Customer Service</a></li>
+                    <li><a>About Amazon</a></li>
+                    <li><a>Conditions of Use</a></li>
+                    <li><a>Privacy Notice</a></li>
+                    <li><a>Consumer Health Data Privacy Disclosure</a></li>
+                    <li><a>Your Ads Privacy Choices</a></li>
+                </ul>
+                <p class="footer-copyright">© 1996-2026, Amazon.com, Inc. or its affiliates</p>
+            </section>
+        </footer>
 
-    <script>
-        (function () {
-            var wrapper = document.querySelector('.main-product_wrapper');
-            var img = wrapper && wrapper.querySelector('img');
-            var lens = document.getElementById('magnifierLens');
-            var pane = document.getElementById('magnifierPane');
 
-            if (!img || !lens || !pane) return;
-            document.body.appendChild(pane);
-            if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
-
-            var MAX_ZOOM = 3;
-
-            var lensW, lensH, zoom;
-
-            function setup() {
-                var w = img.clientWidth;
-                var h = img.clientHeight;
-                var availableWidth = Math.max(1, window.innerWidth - 20);
-                var availableHeight = Math.max(1, window.innerHeight - 20);
-                var paneStyles = window.getComputedStyle(pane);
-                var paneWidthLimit = parseFloat(paneStyles.getPropertyValue('--magnifier-pane-width'));
-                var paneHeightLimit = parseFloat(paneStyles.getPropertyValue('--magnifier-pane-height'));
-
-                zoom = Math.max(1, Math.min(MAX_ZOOM, (img.naturalWidth || w * MAX_ZOOM) / w));
-
-                lensW = Math.min(Math.min(paneWidthLimit, availableWidth) / zoom, w);
-                lensH = Math.min(Math.min(paneHeightLimit, availableHeight) / zoom, h);
-
-                lens.style.width = lensW + 'px';
-                lens.style.height = lensH + 'px';
-
-                pane.style.width = lensW * zoom + 'px';
-                pane.style.height = lensH * zoom + 'px';
-                pane.style.backgroundImage = 'url("' + (img.currentSrc || img.src) + '")';
-                pane.style.backgroundSize = w * zoom + 'px ' + h * zoom + 'px';
-            }
-
-            function move(e) {
-                var rect = img.getBoundingClientRect();
-
-                var x = Math.min(Math.max(e.clientX - rect.left - lensW / 2, 0), rect.width - lensW);
-                var y = Math.min(Math.max(e.clientY - rect.top - lensH / 2, 0), rect.height - lensH);
-
-                lens.style.left = img.offsetLeft + x + 'px';
-                lens.style.top = img.offsetTop + y + 'px';
-                pane.style.backgroundPosition = -x * zoom + 'px ' + -y * zoom + 'px';
-            }
-
-            function show(e) {
-                setup();
-                lens.classList.add('is-active');
-                pane.classList.add('is-active');
-                move(e);
-            }
-
-            function hide() {
-                lens.classList.remove('is-active');
-                pane.classList.remove('is-active');
-            }
-
-            img.addEventListener('mouseenter', show);
-            img.addEventListener('mousemove', move);
-            img.addEventListener('mouseleave', hide);
-            window.addEventListener('scroll', hide, { passive: true });
-            window.addEventListener('resize', hide);
-        })();
-    </script>
 </body>
 
 </html>
